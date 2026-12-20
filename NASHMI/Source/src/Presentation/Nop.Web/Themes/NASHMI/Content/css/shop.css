@@ -1,0 +1,343 @@
+/* Customer pages only. The homepage uses home-cards.css. */
+@media screen {
+  html:not(.html-home-page) .nashmi-storefront { background: #f4f6f3; }
+  #main {
+    --nashmi-canvas: #f4f6f3;
+    --nashmi-panel: #fff;
+    --nashmi-ink: #0a241b;
+    --nashmi-line: #d8e1da;
+    --nashmi-soft-green: #eaf3ed;
+    --nashmi-shadow: 0 3px 12px #112e1f09;
+    --radius-panel: 10px;
+    --radius-card: 8px;
+    --nashmi-container: 100rem;
+    padding-block: clamp(1.25rem,2vw,2rem) clamp(2rem,4vw,4rem);
+    color: var(--nashmi-ink);
+  }
+  #main:has(.breadcrumb) { padding-block-start: 1rem; }
+  #main .breadcrumb { margin-block-end: 1rem; }
+  #main .master-column-wrapper > .breadcrumb { margin: 0; }
+  #main .master-column-wrapper:has(> .side-2) { row-gap: 1rem; }
+  #main .page:not(.topic-page) > .page-title {
+    background: none;
+    padding: 0;
+    border: 0;
+    margin-block: 0 1.25rem;
+  }
+  #main .page:not(.topic-page) > .page-title h1 {
+    display: flex;
+    align-items: center;
+    gap: .38em;
+    font-size: clamp(1.75rem,2.65vw,2.65rem);
+    color: var(--nashmi-ink);
+    line-height: 1.24;
+    overflow-wrap: anywhere;
+  }
+  #main .page:not(.topic-page) > .page-title h1::before {
+    content: "";
+    flex: none;
+    width: .78em;
+    height: .78em;
+    transform: none;
+    background: var(--nashmi-green);
+    clip-path: polygon(50% 0,61% 28%,90% 19%,74% 45%,100% 61%,70% 65%,72% 95%,50% 75%,28% 95%,30% 65%,0 61%,26% 45%,10% 19%,39% 28%);
+  }
+  html[dir=ltr] #main :is(.page-title h1,.product-name h1,.offers-heading h1,.product-grid > .title,.offer-amount) {
+    font-family: Bahnschrift, "Arial Narrow", sans-serif;
+    font-variation-settings: "wdth" 80, "wght" 700;
+    font-style: italic;
+    text-transform: uppercase;
+  }
+  #main .page:not(.topic-page) .page-title a { color: var(--nashmi-green); }
+  #main :is(.button-1,.button-2,.offers-cart,.offer-copy) { text-transform: none; font-weight: 700; }
+  #main :is(.button-1,.offer-copy,.offers-cart,.wishlist-add-to-cart-button,.order-details-button,.checkout-button) {
+    color: white;
+    background-color: var(--nashmi-green);
+    border-color: var(--nashmi-green);
+    border-radius: var(--radius-control);
+  }
+  #main :is(.button-1,.offer-copy,.offers-cart,.wishlist-add-to-cart-button,.order-details-button,.checkout-button):is(:hover,:focus-visible) {
+    background-color: var(--nashmi-green-hover);
+    border-color: var(--nashmi-green-hover);
+  }
+  #main :is(.delete-address-button,.delete-wishlist-button,.remove-button,.cancel-button,.cancel-order-button,.remove-address-button) {
+    background: white;
+    color: var(--nashmi-red-hover);
+    border: 1px solid #e2b4bc;
+  }
+  #main :is(.delete-address-button,.delete-wishlist-button,.remove-button,.cancel-button,.cancel-order-button,.remove-address-button):hover {
+    background: var(--nashmi-red);
+    color: white;
+  }
+  #main .clear-list { color: var(--nashmi-red-hover); }
+  #main .required { color: var(--nashmi-green); }
+  #main :is(.inputs,.nashmi-catalog-filters,.product-selectors,.cart-collaterals,.overview,.order-filters,.cart)
+    :is(input:where([type=text],[type=search],[type=email],[type=password],[type=tel],[type=number]),select,textarea) {
+    min-width: 0;
+    font: 400 1rem/1.4 var(--nashmi-font);
+    border: 1px solid #a9bab0;
+    color: var(--nashmi-ink);
+    background-color: white;
+    border-radius: var(--radius-control);
+    caret-color: var(--nashmi-ink);
+  }
+  #main :is(input,select,textarea):focus-visible { outline: 2px solid var(--nashmi-green); outline-offset: 1px; }
+  #main .input-validation-error:focus-visible { outline-color: var(--nashmi-red); }
+  #main .inputs > label { color: var(--nashmi-ink); height: auto; line-height: 1.45; }
+  #main .inputs:has(> .attributes input[name^="NewsLetterSubscriptions"]) > .attributes {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  #main .inputs .attributes li:has(input[name^="NewsLetterSubscriptions"]) {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0;
+  }
+  #main .inputs .attributes li:has(input[name^="NewsLetterSubscriptions"]) label { width: auto; margin: 0; }
+  #main .inputs .attributes input[type=checkbox][name^="NewsLetterSubscriptions"] { order: -1; margin: 0; }
+  #main .inputs:last-child { margin-block-end: 0; }
+  #main .inputs.reversed { gap: .5rem; }
+  #main .inputs.reversed input[type=checkbox] { flex-shrink: 0; margin: 0; }
+  #main .inputs :is(input[type=email],input[type=tel]) { direction: ltr; text-align: left; }
+
+  /* Collection artwork comes from the existing chapter settings. */
+  #main .product-tag-page > .page-title.collection-title {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+    min-height: clamp(7rem,10vw,10rem);
+    background: #0b3025;
+    padding: clamp(1rem,2vw,2rem);
+  }
+  #main .product-tag-page > .collection-title img {
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 43%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: polygon(10% 0,100% 0,100% 100%,0 100%);
+  }
+  html[dir=rtl] #main .collection-title img { clip-path: polygon(0 0,90% 0,100% 100%,0 100%); }
+  #main .collection-title img[src$="/campaign/black.webp"] { background: #0d100f; object-position: center 21%; }
+  #main .page.product-tag-page > .page-title.collection-title h1 { color: white; max-width: 58%; }
+  #main .page.product-tag-page > .page-title.collection-title h1::before { background: #ebc781; }
+
+  /* Filtering and product browsing */
+  #main :is(.nashmi-catalog-filters,.product-selectors,.search-input,.side-2 .block,.side-2 .product-filter) {
+    background: white;
+    border: 1px solid var(--nashmi-line);
+    border-radius: var(--radius-panel);
+    box-shadow: none;
+  }
+  #main .side-2 .block.product-filters { border: 0; background: transparent; }
+  #main .side-2 :is(.block,.product-filter) > :is(.title,.filter-title) {
+    color: var(--nashmi-ink);
+    background: transparent;
+    border-bottom: 1px solid var(--nashmi-line);
+    padding: 0 0 .65rem;
+    margin: 0 0 .5rem;
+    font-size: 1.08rem;
+  }
+  #main .side-2 .product-filter .filter-content { padding-block: .4rem 0; }
+  #main .side-2 .list li { padding-block: .1rem; }
+  #main .side-2 .list a { color: #32483d; font-size: .925rem; }
+  #main .side-2 .list a:is(:focus-visible,:hover), #main .side-2 .list .active a { color: var(--nashmi-green); }
+  #main .product-spec-group .item { align-items: baseline; font-size: .92rem; }
+  #main .product-spec-group .item:has(:checked) label { color: var(--nashmi-green); font-weight: 700; }
+  #main .nashmi-catalog-filters { gap: .9rem; padding: 1.15rem; }
+  #main .nashmi-catalog-filters > label { min-width: 0; font-size: .9rem; }
+  #main .nashmi-catalog-filters :is(select,input:not([type=checkbox])) { height: 2.75rem; min-height: 2.75rem; padding: .55rem .7rem; }
+  #main .nashmi-catalog-filter-actions { border-top: 1px solid var(--nashmi-line); padding-top: .9rem; }
+  #main .nashmi-catalog-filter-actions label { display: inline-flex; align-items: center; }
+  #main .nashmi-catalog-count { font-weight: 600; color: var(--nashmi-muted); }
+  #main .product-selectors { padding: .6rem .85rem; margin-bottom: 1rem; }
+  #main .product-selectors select { font-size: .9rem; min-height: 2.5rem; }
+  #main .search-input { padding: 1.15rem; margin-block-end: 1rem; }
+  #main .search-input :is(.fieldset,.buttons,.basic-search,.form-fields) { margin: 0; padding: 0; }
+  #main .search-input .form-fields { border: 0; background: transparent; }
+  #main .search-input .advanced-search { margin-top: 1rem; }
+  #main .search-input .inputs.reversed label { max-width: none; }
+  #main .search-input .inputs > label { min-height: 0; line-height: 1.35rem; }
+  #main .search-input .buttons { margin-top: 1rem; }
+  #main .product-grid .item-grid { gap: clamp(.8rem,1.25vw,1.25rem); }
+  #main .item-box .product-item { background: white; border: 1px solid var(--nashmi-line); border-radius: var(--radius-card); box-shadow: var(--nashmi-shadow); }
+  #main .item-box .product-item:is(:hover,:focus-within) { border-color: #87a694; box-shadow: 0 5px 16px #143b2912; }
+  #main .item-box .product-item .picture a { padding: 0; }
+  #main .item-box .product-item .details { padding: clamp(.85rem,1.1vw,1.1rem); }
+  #main .item-box .product-title { line-height: 1.3; font-size: clamp(1rem,1.3vw,1.2rem); margin-bottom: .4rem; }
+  #main .item-box .product-title a { color: var(--nashmi-ink); }
+  #main .item-box .prices { margin-block: .2rem .75rem; }
+  #main .item-box .actual-price { color: var(--nashmi-green); font-variant-numeric: tabular-nums; font-size: 1.12rem; }
+  #main .item-box .buttons button.add-to-wishlist-button {
+    inset-inline: auto .7rem;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    box-shadow: 0 2px 6px #0a241b15;
+  }
+  #main .item-box .buttons .product-box-add-to-cart-button { background: var(--nashmi-green); color: white; }
+  #main .item-box .buttons .product-box-add-to-cart-button:hover { background: var(--nashmi-green-hover); }
+  #main .pager li span { background: var(--nashmi-green); color: white; }
+
+  /* Product detail and promotions */
+  #main .product-essential { gap: clamp(1.1rem,2vw,2rem); }
+  #main .product-essential > :is(.gallery,.overview,.full-description),
+  #main .product-collateral > :is(.product-specs-box,.product-tags-box) {
+    background: white;
+    border: 1px solid var(--nashmi-line);
+    border-radius: var(--radius-panel);
+    box-shadow: none;
+  }
+  #main .product-essential > .gallery { padding: 0; }
+  #main .product-essential .gallery img { mix-blend-mode: normal; }
+  #main .product-essential > :is(.overview,.full-description) { padding: clamp(1rem,2vw,2rem); }
+  #main .overview .product-name h1 { font-size: clamp(1.85rem,2.65vw,2.8rem); color: var(--nashmi-ink); }
+  #main .overview .availability { background: var(--nashmi-soft-green); }
+  #main .overview .product-price { color: var(--nashmi-green); }
+  #main .overview .attributes dt { margin-block: .85rem .5rem; }
+  #main .overview .attributes dd { margin-bottom: .9rem; }
+  #main .overview .qty-input { text-align: center; }
+  #main .overview-buttons { margin-block: 1rem 0; padding-top: 1rem; gap: .6rem; }
+  #main .overview-buttons .button-2 { border-color: var(--nashmi-line); }
+  #main .nashmi-offers { margin: 0; }
+  #main .offers-heading {
+    background: #0b3025;
+    border: 0;
+    border-radius: var(--radius-panel);
+    padding: clamp(1.25rem,2.3vw,2.5rem);
+  }
+  #main .offers-heading h1 { font-size: clamp(2rem,3.5vw,3.5rem); }
+  #main .offers-heading p { margin: .25rem 0 1rem; color: #eef5ef; max-width: 60ch; }
+  #main .offers-cart { border: 1px solid #81af94; }
+  #main .offers-list { margin-top: 1.15rem; gap: 1rem; }
+  #main .offer-card { padding: 1.25rem; border-radius: var(--radius-panel); border-top: 3px solid var(--nashmi-green); }
+  #main .offer-card h2 { color: var(--nashmi-ink); }
+  #main .offer-amount { color: var(--nashmi-green); font-size: clamp(1.7rem,2.5vw,2.4rem); }
+  #main .offer-code-row { padding-top: .95rem; border-top: 1px dashed #bbcec1; }
+  #main .offer-code { direction: ltr; background: var(--nashmi-canvas); }
+  #main .nashmi-offers :focus-visible { outline-color: var(--nashmi-green); }
+  #main .offers-cart:focus-visible { outline-color: white; }
+
+  /* Forms and customer navigation */
+  #main :is(.login-page,.checkout-page:has(.opc)) { max-width: 65rem; margin-inline: auto; }
+  #main :is(.registration-page,.contact-page,.password-recovery-page,.password-recovery-confirm-page,.email-a-friend-page,.order-completed-page) { max-width: 48rem; margin-inline: auto; }
+  #main .login-page .customer-blocks { gap: 1.25rem; margin-bottom: 0; }
+  #main .login-page :is(.new-wrapper,.returning-wrapper) { padding: clamp(1.25rem,2.2vw,2.25rem); margin: 0; }
+  #main .login-page .new-wrapper { background-position: center 60%; }
+  #main .login-page .new-wrapper .text { color: #f1f6f2; }
+  #main .login-page .customer-blocks .title { font-size: 1.5rem; line-height: 1.25; }
+  #main .login-page .returning-wrapper .title { color: var(--nashmi-ink); }
+  #main .login-page .returning-wrapper .login-button { width: 100%; }
+  #main .login-page .forgot-password { margin-inline-start: auto; }
+  #main .login-page .forgot-password a { color: var(--nashmi-green); text-decoration: underline; }
+  #main .login-page .topic-block { margin-top: 1.5rem; }
+  #main :is(.account-page,.registration-page,.contact-page,.password-recovery-page,.email-a-friend-page) .fieldset .form-fields {
+    background: white;
+    padding: clamp(1rem,1.6vw,1.6rem);
+    border: 1px solid var(--nashmi-line);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--nashmi-shadow);
+  }
+  #main :is(.account-page,.registration-page,.contact-page) .fieldset > .title {
+    margin-bottom: .65rem;
+    padding: 0;
+    border: 0;
+    color: var(--nashmi-ink);
+    font-size: 1.18rem;
+  }
+  #main .contact-page .topic-block { margin-bottom: 1rem; }
+  #main .contact-page textarea { resize: vertical; min-height: 10rem; }
+  #main .nashmi-about .topic-page .page-body { padding: clamp(1.25rem,3vw,3rem); column-gap: 3vw; }
+  #main .nashmi-about .topic-page .page-body h2 { font-size: clamp(1.75rem,2.8vw,3rem); }
+  #main .nashmi-about .about-collections { margin-top: 1.5rem; }
+  html[dir=rtl] #main .nashmi-story-art { clip-path: polygon(0 0,90% 0,100% 100%,0 100%); }
+  #main .block-account-navigation .list li { border-bottom-color: var(--nashmi-line); }
+  #main .block-account-navigation .list li a { border: 0; padding: .65rem .75rem; border-radius: 5px; }
+  #main .block-account-navigation .list li a:hover { background: var(--nashmi-soft-green); }
+  #main .block-account-navigation .list li.active a { background: var(--nashmi-green); color: white; }
+
+  /* Shopping lists, checkout and account orders */
+  #main .table-wrapper, #main .order-list .order-item, #main .order-details-area > div, #main .order-overview,
+  #main .cart-footer .totals, #main .address-list .address-item { background: white; border-radius: var(--radius-panel); }
+  #main :is(.cart,.compare-products-table) td { border-color: var(--nashmi-line); }
+  #main .cart :is(.product-name,.product-subtotal), #main .compare-products-table .product-price { color: var(--nashmi-green); font-weight: 700; }
+  #main .cart .remove-btn:hover { background-color: var(--nashmi-soft-red); }
+  #main .cart-options .common-buttons, #main .wishlist-content .buttons { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+  #main .cart-footer { align-items: start; gap: clamp(1rem,2vw,2rem); }
+  #main .cart-footer .totals { border-color: var(--nashmi-line); border-top: 3px solid var(--nashmi-green); }
+  #main .cart-total .order-total { font-variant-numeric: tabular-nums; }
+  #main .cart-collaterals :is(.coupon-box,.giftcard-box) input[type=text] { min-width: min(11rem,100%); }
+  #main .order-progress li.active-step a { background: var(--nashmi-green); color: white; }
+  #main .order-progress a::before { color: var(--nashmi-ink); }
+  #main .opc .step-title { background: white; color: var(--nashmi-muted); }
+  #main .opc .step-title .number { background: var(--nashmi-soft-green); color: var(--nashmi-green); }
+  #main .opc .allow .step-title { background: var(--nashmi-soft-green); color: var(--nashmi-ink); }
+  #main .opc .active .step-title { background: var(--nashmi-green); color: white; border: 0; }
+  #main .opc .step-title .title { color: inherit; font-size: 1.08rem; }
+  #main .checkout-page .method-list li { background: white; }
+  #main .checkout-page .method-list li:has(input:checked) { background: var(--nashmi-soft-green); border-color: var(--nashmi-green); }
+  #main .order-completed-page .order-completed { max-width: none; margin: 0; border-top: 3px solid var(--nashmi-green); }
+  #main .order-completed .details-link a { color: var(--nashmi-green); text-decoration: underline; }
+  #main .order-completed .buttons { margin-bottom: 0; }
+  #main .order-filters__row { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-bottom: 1rem; }
+  #main .order-list .order-item { margin: 0; padding: 1.2rem; }
+  #main .order-list .order-item .title { background: transparent; padding: 0 0 .8rem; color: var(--nashmi-ink); }
+  #main .order-list .info { line-height: 1.9; text-align: start; }
+  #main .order-list .order-total { font-weight: 700; color: var(--nashmi-green); }
+  #main .order-list .order-status.cancelled { color: var(--nashmi-red); }
+
+  #main :is(.no-data,.no-result):not(:empty) {
+    background: white;
+    border: 1px solid var(--nashmi-line);
+    border-radius: var(--radius-panel);
+    color: var(--nashmi-ink);
+    text-align: center;
+    padding: clamp(1.5rem,3.5vw,3.5rem) 1rem;
+    font-size: 1.08rem;
+    font-weight: 600;
+  }
+  #main :is(.shopping-cart-page,.wishlist-page,.compare-products-page,.order-list-page,.search-results) :is(.no-data,.no-result):not(:empty) {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+  }
+  #main :is(.compare-products-page,.search-results) :is(.no-data,.no-result):not(:empty)::before {
+    content: "";
+    width: 2.6rem;
+    height: 2.6rem;
+    background: var(--nashmi-green);
+    mask: url('../images/icons/search.svg') center / contain no-repeat;
+  }
+  #main .compare-products-page .no-data:not(:empty)::before { mask-image: url('../images/campaign/compare.svg'); }
+  #main .no-data .browse-products { display: flex; width: fit-content; margin-inline: auto; }
+
+  @media (min-width: 1360px) {
+    #main .offers-list:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5,minmax(0,1fr)); }
+    #main .offer-code-row { display: grid; grid-template-columns: minmax(0,1fr); }
+    #main .offer-amount { font-size: clamp(1.5rem,2.1vw,2.1rem); }
+  }
+  @media (min-width: 1001px) {
+    #main .nashmi-catalog-filters { grid-template-columns: 1.35fr repeat(4,minmax(0,1fr)); }
+    #main .nashmi-catalog-filter-actions button { margin-inline-start: auto; }
+    #main .search-input form { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 1rem; align-items: start; }
+    #main .search-input .basic-search { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 1rem; }
+    #main .search-input .basic-search .inputs { margin: 0; }
+    #main .search-input .basic-search .reversed { min-height: 2.875rem; flex-wrap: nowrap; }
+    #main .search-input .buttons { margin-top: 1.75rem; }
+  }
+  @media (min-width: 700px) {
+    #main :is(.registration-page,.customer-info-page,.contact-page) .form-fields:has(> .inputs > :is(#FirstName,#Password,#FullName)) {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      column-gap: 1rem;
+      align-items: start;
+    }
+    #main :is(.registration-page,.customer-info-page,.contact-page) .form-fields > .inputs:not(:has(> :is(#FirstName,#LastName,#Password,#ConfirmPassword,#FullName))) { grid-column: 1 / -1; }
+    #main .contact-page .form-fields .inputs:has(> #Email) { grid-column: auto; }
+  }
+}
+

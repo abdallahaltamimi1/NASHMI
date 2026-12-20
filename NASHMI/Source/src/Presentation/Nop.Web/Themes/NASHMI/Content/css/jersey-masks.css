@@ -1,0 +1,4 @@
+/* Alpha masks are used with the original, unchanged RGB image files. */
+.jersey-original.jersey-red{mask-image:url('../images/masks/jersey-red-mask.svg');mask-mode:alpha;mask-repeat:no-repeat;mask-size:102.2656% 100.2193%;mask-position:41.8964% 74.6239%}
+.jersey-original.jersey-black{mask-image:url('../images/masks/jersey-black-mask.svg');mask-mode:alpha;mask-repeat:no-repeat;mask-size:102.6980% 100.4087%;mask-position:41.9126% 36.6613%}
+.jersey-original.jersey-white{mask-image:url('../images/masks/jersey-white-mask.svg');mask-mode:alpha;mask-repeat:no-repeat;mask-size:102.3257% 101.3254%;mask-position:22.3922% 86.6220%}

@@ -1,0 +1,1074 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Language Name="العربية">
+  <LocaleResource Name="account.changepassword">
+    <Value>تغيير كلمة المرور</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.changepassword.button">
+    <Value>حفظ كلمة المرور</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.changepassword.fields.confirmnewpassword">
+    <Value>تأكيد كلمة المرور الجديدة</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.changepassword.fields.newpassword">
+    <Value>كلمة المرور الجديدة</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.changepassword.fields.oldpassword">
+    <Value>كلمة المرور الحالية</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.companydetails">
+    <Value>بيانات الشركة</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customeraddresses">
+    <Value>عناويني</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customeraddresses.addnew">
+    <Value>إضافة عنوان جديد</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customeraddresses.edit">
+    <Value>تعديل العنوان</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customeraddresses.noaddresses">
+    <Value>لم تضف أي عنوان بعد.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customerinfo">
+    <Value>بيانات الحساب</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customerorders">
+    <Value>طلباتي</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customerorders.noorders">
+    <Value>لا توجد طلبات سابقة.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customerorders.orderdate">
+    <Value>تاريخ الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customerorders.orderdetails">
+    <Value>تفاصيل الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customerorders.ordernumber">
+    <Value>رقم الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customerorders.orderstatus">
+    <Value>حالة الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customerorders.ordertotal">
+    <Value>إجمالي الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customerorders.period">
+    <Value>طلبات منذ</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customerorders.recurringorders">
+    <Value>الدفعات المتكررة</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customerproductreviews">
+    <Value>تقييماتي للمنتجات</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customerproductreviews.approvalstatus.pending">
+    <Value>قيد الانتظار</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.customerrecurringpayments">
+    <Value>الدفعات المتكررة</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.acceptprivacypolicy">
+    <Value>أوافق على سياسة الخصوصية</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.acceptprivacypolicy.read">
+    <Value>قراءة السياسة</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.city">
+    <Value>المدينة</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.city.required">
+    <Value>يرجى إدخال المدينة.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.company">
+    <Value>الشركة</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.company.required">
+    <Value>يرجى إدخال الشركة.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.confirmemail">
+    <Value>تأكيد البريد الإلكتروني</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.confirmemail.required">
+    <Value>يرجى إدخال تأكيد البريد الإلكتروني.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.confirmpassword">
+    <Value>تأكيد كلمة المرور</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.confirmpassword.required">
+    <Value>يرجى إدخال تأكيد كلمة المرور.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.country">
+    <Value>الدولة</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.country.required">
+    <Value>يرجى إدخال الدولة.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.county">
+    <Value>المنطقة</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.county.required">
+    <Value>يرجى إدخال المنطقة.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.dateofbirth">
+    <Value>تاريخ الميلاد</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.email">
+    <Value>البريد الإلكتروني</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.email.required">
+    <Value>يرجى إدخال البريد الإلكتروني.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.firstname">
+    <Value>الاسم الأول</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.firstname.required">
+    <Value>يرجى إدخال الاسم الأول.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.gender">
+    <Value>الجنس</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.gender.female">
+    <Value>أنثى</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.gender.male">
+    <Value>ذكر</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.gender.neutral">
+    <Value>أفضل عدم التحديد</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.lastname">
+    <Value>اسم العائلة</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.lastname.required">
+    <Value>يرجى إدخال اسم العائلة.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.newsletter">
+    <Value>النشرة البريدية</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.password">
+    <Value>كلمة المرور</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.phone">
+    <Value>رقم الهاتف</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.phone.required">
+    <Value>يرجى إدخال رقم الهاتف.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.stateprovince">
+    <Value>المحافظة</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.stateprovince.required">
+    <Value>يرجى إدخال المحافظة.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.streetaddress">
+    <Value>العنوان</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.streetaddress.required">
+    <Value>يرجى إدخال العنوان.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.streetaddress2">
+    <Value>تفاصيل إضافية للعنوان</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.streetaddress2.required">
+    <Value>يرجى إدخال تفاصيل إضافية للعنوان.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.username">
+    <Value>اسم المستخدم</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.username.required">
+    <Value>يرجى إدخال اسم المستخدم.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.vatnumber">
+    <Value>الرقم الضريبي</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.vatnumber.required">
+    <Value>يرجى إدخال الرقم الضريبي.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.zippostalcode">
+    <Value>الرمز البريدي</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.fields.zippostalcode.required">
+    <Value>يرجى إدخال الرمز البريدي.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.checkoutasguest">
+    <Value>المتابعة كزائر</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.checkoutasguestorregister">
+    <Value>المتابعة كزائر أو إنشاء حساب</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.emailmode">
+    <Value>الدخول بالبريد الإلكتروني</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.fields.email">
+    <Value>البريد الإلكتروني</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.fields.email.required">
+    <Value>يرجى إدخال بريدك الإلكتروني.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.fields.password">
+    <Value>كلمة المرور</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.fields.rememberme">
+    <Value>تذكرني</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.fields.username">
+    <Value>اسم المستخدم</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.forgotpassword">
+    <Value>نسيت كلمة المرور؟</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.loginbutton">
+    <Value>تسجيل الدخول</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.newcustomer">
+    <Value>جديد في نشمي؟</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.newcustomertext">
+    <Value>أنشئ حسابك لمتابعة طلباتك وحفظ عناوينك وقائمة منتجاتك المفضلة.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.phonemode">
+    <Value>الدخول برقم الهاتف</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.returningcustomer">
+    <Value>تسجيل الدخول</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.unsuccessful">
+    <Value>تعذر تسجيل الدخول. راجع بياناتك وحاول مجدداً.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.welcome">
+    <Value>مرحباً بك في نشمي</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.wrongcredentials">
+    <Value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.navigation">
+    <Value>حسابي</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.options">
+    <Value>الخيارات</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.passwordrecovery">
+    <Value>استعادة كلمة المرور</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.passwordrecovery.email">
+    <Value>البريد الإلكتروني</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.passwordrecovery.email.required">
+    <Value>يرجى إدخال بريدك الإلكتروني.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.passwordrecovery.passwordhasbeenchanged">
+    <Value>تم تغيير كلمة المرور.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.passwordrecovery.recoverbutton">
+    <Value>إرسال رابط الاستعادة</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.passwordrecovery.tooltip">
+    <Value>أدخل البريد الإلكتروني المرتبط بحسابك لاستعادة الوصول إليه.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.preferences">
+    <Value>التفضيلات</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.register.button">
+    <Value>إنشاء الحساب</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.register.result.standard">
+    <Value>تم إنشاء حسابك بنجاح.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.subscribetonewsletter">
+    <Value>الاشتراك في النشرة البريدية</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.useragreement">
+    <Value>اتفاقية المستخدم</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.youraddress">
+    <Value>العنوان</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.yourcontactinformation">
+    <Value>معلومات التواصل</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.yourpassword">
+    <Value>كلمة المرور</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.yourpersonaldetails">
+    <Value>بياناتك الشخصية</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.address1">
+    <Value>العنوان</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.address1.required">
+    <Value>يرجى إدخال العنوان.</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.address2">
+    <Value>تفاصيل إضافية للعنوان</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.address2.required">
+    <Value>يرجى إدخال تفاصيل إضافية للعنوان.</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.city">
+    <Value>المدينة</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.city.required">
+    <Value>يرجى إدخال المدينة.</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.company">
+    <Value>الشركة</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.company.required">
+    <Value>يرجى إدخال الشركة.</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.country">
+    <Value>الدولة</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.country.required">
+    <Value>يرجى إدخال الدولة.</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.county">
+    <Value>المنطقة</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.county.required">
+    <Value>يرجى إدخال المنطقة.</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.email">
+    <Value>البريد الإلكتروني</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.email.required">
+    <Value>يرجى إدخال البريد الإلكتروني.</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.faxnumber">
+    <Value>الفاكس</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.faxnumber.required">
+    <Value>يرجى إدخال الفاكس.</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.firstname">
+    <Value>الاسم الأول</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.firstname.required">
+    <Value>يرجى إدخال الاسم الأول.</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.lastname">
+    <Value>اسم العائلة</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.lastname.required">
+    <Value>يرجى إدخال اسم العائلة.</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.phonenumber">
+    <Value>رقم الهاتف</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.phonenumber.required">
+    <Value>يرجى إدخال رقم الهاتف.</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.stateprovince">
+    <Value>المحافظة</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.stateprovince.required">
+    <Value>يرجى إدخال المحافظة.</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.zippostalcode">
+    <Value>الرمز البريدي</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.fields.zippostalcode.required">
+    <Value>يرجى إدخال الرمز البريدي.</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.other">
+    <Value>أخرى</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.selectcountry">
+    <Value>اختر الدولة</Value>
+  </LocaleResource>
+  <LocaleResource Name="address.selectstate">
+    <Value>اختر المحافظة</Value>
+  </LocaleResource>
+  <LocaleResource Name="blog">
+    <Value>المدونة</Value>
+  </LocaleResource>
+  <LocaleResource Name="blog.comments.createdon">
+    <Value>الأحدث</Value>
+  </LocaleResource>
+  <LocaleResource Name="catalog.orderby">
+    <Value>ترتيب حسب</Value>
+  </LocaleResource>
+  <LocaleResource Name="catalog.orderby.label">
+    <Value>ترتيب المنتجات</Value>
+  </LocaleResource>
+  <LocaleResource Name="catalog.pagesize">
+    <Value>عرض</Value>
+  </LocaleResource>
+  <LocaleResource Name="catalog.pagesize.label">
+    <Value>عدد المنتجات في الصفحة</Value>
+  </LocaleResource>
+  <LocaleResource Name="catalog.pagesize.perpage">
+    <Value>في الصفحة</Value>
+  </LocaleResource>
+  <LocaleResource Name="catalog.viewmode">
+    <Value>طريقة العرض</Value>
+  </LocaleResource>
+  <LocaleResource Name="catalog.viewmode.grid">
+    <Value>شبكة</Value>
+  </LocaleResource>
+  <LocaleResource Name="catalog.viewmode.list">
+    <Value>قائمة</Value>
+  </LocaleResource>
+  <LocaleResource Name="categories">
+    <Value>الفئات</Value>
+  </LocaleResource>
+  <LocaleResource Name="categories.breadcrumb.top">
+    <Value>الرئيسية</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout">
+    <Value>إتمام الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.billingaddress">
+    <Value>عنوان الفاتورة</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.confirmbutton">
+    <Value>تأكيد الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.confirmorder">
+    <Value>مراجعة الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.editaddress">
+    <Value>تعديل العنوان</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.newaddress">
+    <Value>عنوان جديد</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.ordernumber">
+    <Value>رقم الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.paymentinfo">
+    <Value>معلومات الدفع</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.paymentmethod">
+    <Value>طريقة الدفع</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.pickuppoints">
+    <Value>نقاط الاستلام</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.placedorderdetails">
+    <Value>عرض تفاصيل الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.progress.address">
+    <Value>العنوان</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.progress.cart">
+    <Value>السلة</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.progress.complete">
+    <Value>اكتمل</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.progress.confirm">
+    <Value>المراجعة</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.progress.payment">
+    <Value>الدفع</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.progress.shipping">
+    <Value>الشحن</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.selectbillingaddressorenternewone">
+    <Value>اختر عنوان الفاتورة أو أضف عنواناً جديداً</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.selectpaymentmethod">
+    <Value>اختر طريقة الدفع</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.selectshippingaddressorenternewone">
+    <Value>اختر عنوان الشحن أو أضف عنواناً جديداً</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.selectshippingmethod">
+    <Value>اختر طريقة الشحن</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.shippingaddress">
+    <Value>عنوان الشحن</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.shippingmethod">
+    <Value>طريقة الشحن</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.shiptosameaddress">
+    <Value>الشحن إلى العنوان نفسه</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.submittingorder">
+    <Value>جارٍ إرسال الطلب...</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.termsofservice.iaccept">
+    <Value>أوافق على شروط الخدمة وألتزم بها دون قيد أو شرط</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.thankyou">
+    <Value>شكراً لك</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.thankyou.continue">
+    <Value>متابعة التسوق</Value>
+  </LocaleResource>
+  <LocaleResource Name="checkout.yourorderhasbeensuccessfullyprocessed">
+    <Value>تم استلام طلبك بنجاح.</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.addnew">
+    <Value>إضافة جديد</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.areyousure">
+    <Value>هل تريد المتابعة؟</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.back">
+    <Value>رجوع</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.cancel">
+    <Value>إلغاء</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.close">
+    <Value>إغلاق</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.continue">
+    <Value>متابعة</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.delete">
+    <Value>حذف</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.edit">
+    <Value>تعديل</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.error">
+    <Value>حدث خطأ</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.hide">
+    <Value>إخفاء</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.loadingnextstep">
+    <Value>جارٍ تحميل الخطوة التالية...</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.no">
+    <Value>لا</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.notification">
+    <Value>إشعار</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.remove">
+    <Value>إزالة</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.save">
+    <Value>حفظ</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.show">
+    <Value>إظهار</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.wait">
+    <Value>يرجى الانتظار...</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.warning">
+    <Value>تنبيه</Value>
+  </LocaleResource>
+  <LocaleResource Name="common.yes">
+    <Value>نعم</Value>
+  </LocaleResource>
+  <LocaleResource Name="contactus.button">
+    <Value>إرسال الرسالة</Value>
+  </LocaleResource>
+  <LocaleResource Name="contactus.email">
+    <Value>البريد الإلكتروني</Value>
+  </LocaleResource>
+  <LocaleResource Name="contactus.email.hint">
+    <Value>اكتب بريدك الإلكتروني</Value>
+  </LocaleResource>
+  <LocaleResource Name="contactus.email.required">
+    <Value>يرجى إدخال بريدك الإلكتروني.</Value>
+  </LocaleResource>
+  <LocaleResource Name="contactus.enquiry">
+    <Value>رسالتك</Value>
+  </LocaleResource>
+  <LocaleResource Name="contactus.enquiry.hint">
+    <Value>كيف يمكننا مساعدتك؟</Value>
+  </LocaleResource>
+  <LocaleResource Name="contactus.enquiry.required">
+    <Value>يرجى كتابة رسالتك.</Value>
+  </LocaleResource>
+  <LocaleResource Name="contactus.fullname">
+    <Value>الاسم الكامل</Value>
+  </LocaleResource>
+  <LocaleResource Name="contactus.fullname.hint">
+    <Value>اكتب اسمك</Value>
+  </LocaleResource>
+  <LocaleResource Name="contactus.fullname.required">
+    <Value>يرجى إدخال اسمك.</Value>
+  </LocaleResource>
+  <LocaleResource Name="contactus.subject">
+    <Value>الموضوع</Value>
+  </LocaleResource>
+  <LocaleResource Name="enums.nop.core.domain.catalog.productsortingenum.createdon">
+    <Value>الأحدث</Value>
+  </LocaleResource>
+  <LocaleResource Name="enums.nop.core.domain.catalog.productsortingenum.nameasc">
+    <Value>الاسم: تصاعدي</Value>
+  </LocaleResource>
+  <LocaleResource Name="enums.nop.core.domain.catalog.productsortingenum.namedesc">
+    <Value>الاسم: تنازلي</Value>
+  </LocaleResource>
+  <LocaleResource Name="enums.nop.core.domain.catalog.productsortingenum.position">
+    <Value>الترتيب المميز</Value>
+  </LocaleResource>
+  <LocaleResource Name="enums.nop.core.domain.catalog.productsortingenum.priceasc">
+    <Value>السعر: من الأقل للأعلى</Value>
+  </LocaleResource>
+  <LocaleResource Name="enums.nop.core.domain.catalog.productsortingenum.pricedesc">
+    <Value>السعر: من الأعلى للأقل</Value>
+  </LocaleResource>
+  <LocaleResource Name="enums.nop.core.domain.orders.orderhistoryperiods.all">
+    <Value>كل الفترات</Value>
+  </LocaleResource>
+  <LocaleResource Name="enums.nop.core.domain.orders.orderstatus.cancelled">
+    <Value>ملغى</Value>
+  </LocaleResource>
+  <LocaleResource Name="enums.nop.core.domain.orders.orderstatus.pending">
+    <Value>قيد الانتظار</Value>
+  </LocaleResource>
+  <LocaleResource Name="enums.nop.core.domain.orders.returnrequeststatus.cancelled">
+    <Value>ملغى</Value>
+  </LocaleResource>
+  <LocaleResource Name="enums.nop.core.domain.orders.returnrequeststatus.pending">
+    <Value>قيد الانتظار</Value>
+  </LocaleResource>
+  <LocaleResource Name="enums.nop.core.domain.payments.paymentstatus.pending">
+    <Value>قيد الانتظار</Value>
+  </LocaleResource>
+  <LocaleResource Name="enums.nop.core.domain.shipping.shippingsortingenum.position">
+    <Value>الترتيب المميز</Value>
+  </LocaleResource>
+  <LocaleResource Name="enums.nop.core.domain.shipping.shippingstatus.notyetshipped">
+    <Value>لم يشحن بعد</Value>
+  </LocaleResource>
+  <LocaleResource Name="filtering.pricerangefilter">
+    <Value>التصفية بالسعر</Value>
+  </LocaleResource>
+  <LocaleResource Name="filtering.specificationfilter">
+    <Value>التصفية بالخصائص</Value>
+  </LocaleResource>
+  <LocaleResource Name="manufacturers">
+    <Value>العلامات</Value>
+  </LocaleResource>
+  <LocaleResource Name="media.product.imagealternatetextformat">
+    <Value>صورة {0}</Value>
+  </LocaleResource>
+  <LocaleResource Name="media.product.imagelinktitleformat">
+    <Value>عرض {0}</Value>
+  </LocaleResource>
+  <LocaleResource Name="newsletter.subscribe">
+    <Value>اشتراك</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.billingaddress">
+    <Value>عنوان الفاتورة</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.cancelled">
+    <Value>ملغى</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.email">
+    <Value>البريد الإلكتروني</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.fax">
+    <Value>الفاكس</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.getpdfinvoice">
+    <Value>تنزيل الفاتورة</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.orderdate">
+    <Value>تاريخ الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.orderinformation">
+    <Value>معلومات الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.orderstatus">
+    <Value>حالة الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.ordertotal">
+    <Value>إجمالي الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.payment">
+    <Value>الدفع</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.payment.method">
+    <Value>طريقة الدفع</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.phone">
+    <Value>الهاتف</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.print">
+    <Value>طباعة</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.product(s)">
+    <Value>المنتج</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.reorder">
+    <Value>طلب المنتجات مجدداً</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.returnitems">
+    <Value>طلب إرجاع</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.shipping">
+    <Value>الشحن</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.shipping.name">
+    <Value>طريقة الشحن</Value>
+  </LocaleResource>
+  <LocaleResource Name="order.shippingaddress">
+    <Value>عنوان الشحن</Value>
+  </LocaleResource>
+  <LocaleResource Name="pager.currentpage">
+    <Value>الصفحة {0} من {1} (الإجمالي {2})</Value>
+  </LocaleResource>
+  <LocaleResource Name="pager.first">
+    <Value>الأولى</Value>
+  </LocaleResource>
+  <LocaleResource Name="pager.last">
+    <Value>الأخيرة</Value>
+  </LocaleResource>
+  <LocaleResource Name="pager.next">
+    <Value>التالية</Value>
+  </LocaleResource>
+  <LocaleResource Name="pager.previous">
+    <Value>السابقة</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.account">
+    <Value>حسابي</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.checkout">
+    <Value>إتمام الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.compareproducts">
+    <Value>مقارنة المنتجات</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.contactus">
+    <Value>تواصل معنا</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.customerproductreviews">
+    <Value>تقييماتي للمنتجات</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.login">
+    <Value>تسجيل الدخول</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.newproducts">
+    <Value>وصل حديثاً</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.orderdetails">
+    <Value>تفاصيل الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.pagenotfound">
+    <Value>الصفحة غير موجودة</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.passwordrecovery">
+    <Value>استعادة كلمة المرور</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.recentlyviewedproducts">
+    <Value>شاهدت مؤخراً</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.register">
+    <Value>إنشاء حساب</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.search">
+    <Value>البحث في المتجر</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.shoppingcart">
+    <Value>سلة التسوق</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.wishlist">
+    <Value>المفضلة</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.availability">
+    <Value>التوفر</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.availability.instock">
+    <Value>متوفر</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.availability.instockwithquantity">
+    <Value>{0} متوفر في المخزون</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.availability.outofstock">
+    <Value>غير متوفر حالياً</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.availability.selectrequiredattributes">
+    <Value>يرجى اختيار المقاس المطلوب</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.breadcrumb.top">
+    <Value>الرئيسية</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.compare.addtocomparelist">
+    <Value>أضف للمقارنة</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.compare.clear">
+    <Value>مسح المقارنة</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.compare.noitems">
+    <Value>لا توجد منتجات للمقارنة بعد.</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.compare.title">
+    <Value>مقارنة المنتجات</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.emailafriend">
+    <Value>أرسل إلى صديق</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.emailafriend.title">
+    <Value>أرسل إلى صديق</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.estimateshipping.noselectedshippingoption">
+    <Value>اختر عنوان الشحن</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.newproducts">
+    <Value>وصل حديثاً</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.price">
+    <Value>السعر</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.productattributes.dropdownlist.defaultitem">
+    <Value>يرجى الاختيار</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.qty">
+    <Value>الكمية</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.qty.arialabel">
+    <Value>أدخل الكمية</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.recentlyviewedproducts">
+    <Value>شاهدت مؤخراً</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.relatedproducts">
+    <Value>قد يعجبك أيضاً</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.sku">
+    <Value>رمز المنتج</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.specs">
+    <Value>مواصفات المنتج</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.specs.attributename">
+    <Value>اسم الخاصية</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.specs.attributevalue">
+    <Value>القيمة</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.tags">
+    <Value>مجموعات المنتج</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.tags.popular">
+    <Value>المجموعات الشائعة</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.wishlist.addtowishlist">
+    <Value>أضف للمفضلة</Value>
+  </LocaleResource>
+  <LocaleResource Name="reviews.onlyregistereduserscanwritereviews">
+    <Value>يرجى تسجيل الدخول لكتابة تقييم.</Value>
+  </LocaleResource>
+  <LocaleResource Name="reviews.overview.addnew">
+    <Value>أضف تقييماً</Value>
+  </LocaleResource>
+  <LocaleResource Name="reviews.overview.first">
+    <Value>كن أول من يكتب تقييماً</Value>
+  </LocaleResource>
+  <LocaleResource Name="reviews.overview.reviews">
+    <Value>تقييمات</Value>
+  </LocaleResource>
+  <LocaleResource Name="reviews.submitbutton">
+    <Value>إرسال التقييم</Value>
+  </LocaleResource>
+  <LocaleResource Name="reviews.write">
+    <Value>اكتب تقييماً</Value>
+  </LocaleResource>
+  <LocaleResource Name="search">
+    <Value>بحث</Value>
+  </LocaleResource>
+  <LocaleResource Name="search.advancedsearch">
+    <Value>بحث متقدم</Value>
+  </LocaleResource>
+  <LocaleResource Name="search.button">
+    <Value>بحث</Value>
+  </LocaleResource>
+  <LocaleResource Name="search.category">
+    <Value>الفئة</Value>
+  </LocaleResource>
+  <LocaleResource Name="search.entersearchterms">
+    <Value>يرجى إدخال كلمة للبحث.</Value>
+  </LocaleResource>
+  <LocaleResource Name="search.includesubcategories">
+    <Value>تضمين الفئات الفرعية</Value>
+  </LocaleResource>
+  <LocaleResource Name="search.noresultstext">
+    <Value>لم نعثر على منتجات تطابق بحثك.</Value>
+  </LocaleResource>
+  <LocaleResource Name="search.searchbox.button">
+    <Value>بحث</Value>
+  </LocaleResource>
+  <LocaleResource Name="search.searchbox.text.label">
+    <Value>ابحث في المتجر</Value>
+  </LocaleResource>
+  <LocaleResource Name="search.searchbox.tooltip">
+    <Value>ابحث في المتجر</Value>
+  </LocaleResource>
+  <LocaleResource Name="search.searchbutton">
+    <Value>بحث</Value>
+  </LocaleResource>
+  <LocaleResource Name="search.searchindescriptions">
+    <Value>البحث في الوصف</Value>
+  </LocaleResource>
+  <LocaleResource Name="search.searchterm">
+    <Value>كلمة البحث</Value>
+  </LocaleResource>
+  <LocaleResource Name="search.searchtermminimumlengthisncharacters">
+    <Value>يجب ألا تقل عبارة البحث عن {0} أحرف.</Value>
+  </LocaleResource>
+  <LocaleResource Name="shipping.estimateshippingpopup.chooseshippingtitle">
+    <Value>طريقة الشحن</Value>
+  </LocaleResource>
+  <LocaleResource Name="shipping.estimateshippingpopup.city">
+    <Value>المدينة</Value>
+  </LocaleResource>
+  <LocaleResource Name="shipping.estimateshippingpopup.country">
+    <Value>الدولة</Value>
+  </LocaleResource>
+  <LocaleResource Name="shipping.estimateshippingpopup.noshippingoptions">
+    <Value>لا تتوفر خيارات شحن لهذا العنوان</Value>
+  </LocaleResource>
+  <LocaleResource Name="shipping.estimateshippingpopup.selectshippingoption.button">
+    <Value>تطبيق</Value>
+  </LocaleResource>
+  <LocaleResource Name="shipping.estimateshippingpopup.shippingoption.estimateddelivery">
+    <Value>مدة التوصيل المتوقعة</Value>
+  </LocaleResource>
+  <LocaleResource Name="shipping.estimateshippingpopup.shippingoption.name">
+    <Value>الطريقة</Value>
+  </LocaleResource>
+  <LocaleResource Name="shipping.estimateshippingpopup.shippingoption.price">
+    <Value>السعر</Value>
+  </LocaleResource>
+  <LocaleResource Name="shipping.estimateshippingpopup.shiptotitle">
+    <Value>الشحن إلى</Value>
+  </LocaleResource>
+  <LocaleResource Name="shipping.estimateshippingpopup.stateprovince">
+    <Value>المحافظة</Value>
+  </LocaleResource>
+  <LocaleResource Name="shipping.estimateshippingpopup.zippostalcode">
+    <Value>الرمز البريدي</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart">
+    <Value>سلة التسوق</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.addtocart">
+    <Value>أضف إلى السلة</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.addtocomparelist">
+    <Value>أضف للمقارنة</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.addtowishlist">
+    <Value>أضف للمفضلة</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.cartisempty">
+    <Value>سلة التسوق فارغة حالياً.</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.checkout">
+    <Value>إتمام الطلب</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.continueshopping">
+    <Value>متابعة التسوق</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.discountcouponcode">
+    <Value>رمز الخصم</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.discountcouponcode.button">
+    <Value>تطبيق الخصم</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.discountcouponcode.label">
+    <Value>أدخل رمز الخصم</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.discountcouponcode.tooltip">
+    <Value>أدخل رمز الخصم هنا</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.estimateshipping.button">
+    <Value>تقدير الشحن</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.giftcardcouponcode">
+    <Value>بطاقات الهدايا</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.giftcardcouponcode.button">
+    <Value>تطبيق البطاقة</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.giftcardcouponcode.label">
+    <Value>أدخل رمز بطاقة الهدية</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.giftcardcouponcode.tooltip">
+    <Value>أدخل رمز بطاقة الهدية</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.image">
+    <Value>الصورة</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.itemtotal">
+    <Value>الإجمالي</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.mini.noitems">
+    <Value>لا توجد منتجات في سلة التسوق.</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.mini.viewcart">
+    <Value>عرض السلة</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.product(s)">
+    <Value>المنتج</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.quantity">
+    <Value>الكمية</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.remove">
+    <Value>إزالة</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.total">
+    <Value>الإجمالي</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.totals.ordertotal">
+    <Value>الإجمالي</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.totals.rewardpoints.willearn">
+    <Value>ستكسب</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.totals.rewardpoints.willearn.point">
+    <Value>{0} نقطة</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.totals.shipping">
+    <Value>الشحن</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.totals.subtotal">
+    <Value>المجموع الفرعي</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.totals.tax">
+    <Value>الضريبة</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.unitprice">
+    <Value>سعر الوحدة</Value>
+  </LocaleResource>
+  <LocaleResource Name="shoppingcart.updatecart">
+    <Value>تحديث السلة</Value>
+  </LocaleResource>
+  <LocaleResource Name="wishlist">
+    <Value>المفضلة</Value>
+  </LocaleResource>
+  <LocaleResource Name="wishlist.addnewwishlist">
+    <Value>إضافة قائمة مفضلة</Value>
+  </LocaleResource>
+  <LocaleResource Name="wishlist.cartisempty">
+    <Value>لم تضف منتجات إلى المفضلة بعد.</Value>
+  </LocaleResource>
+  <LocaleResource Name="wishlist.deletewishlist">
+    <Value>حذف القائمة</Value>
+  </LocaleResource>
+  <LocaleResource Name="wishlist.emailafriend">
+    <Value>أرسل إلى صديق</Value>
+  </LocaleResource>
+  <LocaleResource Name="wishlist.renamecustomwishlist">
+    <Value>تغيير اسم القائمة</Value>
+  </LocaleResource>
+  <LocaleResource Name="wishlist.selectwishlist">
+    <Value>اختر قائمة المفضلة</Value>
+  </LocaleResource>
+  <LocaleResource Name="wishlist.updatecart">
+    <Value>تحديث المفضلة</Value>
+  </LocaleResource>
+  <LocaleResource Name="wishlist.wishlistof">
+    <Value>مفضلة {0}</Value>
+  </LocaleResource>
+  <LocaleResource Name="wishlist.yourwishlisturl">
+    <Value>رابط مشاركة المفضلة</Value>
+  </LocaleResource>
+</Language>

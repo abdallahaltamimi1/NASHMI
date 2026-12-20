@@ -1,0 +1,31 @@
+.nashmi-catalog-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1rem;
+  align-items: end;
+  padding: 1rem;
+  border: 1px solid var(--nashmi-line);
+  border-radius: .75rem;
+  background: var(--nashmi-soft-green);
+  text-align: start;
+}
+.nashmi-catalog-filters > label { display: grid; gap: .35rem; font-weight: 650; }
+.nashmi-catalog-filters :is(input:not([type=checkbox]), select) { width: 100%; min-height: 2.5rem; }
+.nashmi-catalog-filter-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+}
+.nashmi-catalog-filter-actions a { text-decoration: underline; text-underline-offset: .2em; }
+.nashmi-catalog-page :is(.nashmi-catalog-count, .nashmi-catalog-discount-note, .no-result, .message-error) {
+  margin-block: 1rem;
+  text-align: start;
+}
+.nashmi-catalog-page .nashmi-catalog-coupon {
+  margin-block: .5rem;
+  color: var(--nashmi-green);
+  font-size: .875rem;
+  font-weight: 700;
+}

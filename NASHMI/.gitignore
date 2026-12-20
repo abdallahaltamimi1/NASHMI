@@ -1,0 +1,11 @@
+Verification/
+Source/**/bin/
+Source/**/obj/
+Source/src/Presentation/Nop.Web/App_Data/*.json
+Source/src/Presentation/Nop.Web/App_Data/DataProtectionKeys/
+Source/src/Presentation/Nop.Web/Logs/
+Source/src/Presentation/Nop.Web/wwwroot/bundles/
+Database/Phase2B/bin/
+Database/Phase2B/obj/
+Database/Phase2B/*.bak
+Database/Phase2B/created-records.json*

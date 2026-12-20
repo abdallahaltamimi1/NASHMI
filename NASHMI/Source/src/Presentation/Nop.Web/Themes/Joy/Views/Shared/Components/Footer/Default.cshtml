@@ -1,0 +1,121 @@
+﻿@model FooterModel
+
+@using Nop.Core
+@using Nop.Core.Domain.Tax
+@using Nop.Core.Domain.Topics
+@using Nop.Services.Configuration
+@using Nop.Services.Localization
+@using Nop.Services.Themes
+
+@inject IWorkContext workContext
+@inject IStoreContext storeContext
+@inject ISettingService settingService
+@inject ILocalizationService localizationService
+@inject IThemeContext themeContext
+
+@{
+    //Joy: theme texts are installed by the optional companion plugin; the English default is used without it (no log entry)
+    var joyLanguageId = (await workContext.GetWorkingLanguageAsync()).Id;
+    var joyPaymentsLabel = await localizationService.GetResourceAsync("Themes.Joy.Footer.PaymentMethods", joyLanguageId, false, "Payment methods we accept");
+    var joyDesignedBy = await localizationService.GetResourceAsync("Themes.Joy.Footer.DesignedBy", joyLanguageId, false, "Designed by");
+
+    //Joy: "Hide theme developer" of the companion plugin, read by its setting key (no plugin types in the theme); shown when the plugin is missing
+    var joyStoreId = (await storeContext.GetCurrentStoreAsync()).Id;
+    var joyHideThemeCredit = await settingService.GetSettingByKeyAsync("ThemeJoySettings.HideThemeCredit", false, joyStoreId, true);
+
+    //Joy: neutral text marks in Content/images/payments; replace the SVG files with the marks your payment provider allows
+    var joyThemeName = await themeContext.GetWorkingThemeNameAsync();
+    var joyPaymentsPath = Url.Content($"~/Themes/{joyThemeName}/Content/images/payments/");
+    var joyPayments = new[]
+    {
+        ("visa", "Visa"), ("mastercard", "Mastercard"), ("amex", "American Express"), ("paypal", "PayPal"),
+        ("applepay", "Apple Pay"), ("googlepay", "Google Pay"), ("banktransfer", "Bank transfer")
+    };
+}
+<footer class="footer">
+    @*Joy: newsletter card with the bear mascot (hidden by CSS when the newsletter is disabled)*@
+    <section class="joy-newsletter-band">
+        <div class="joy-container">
+            <div class="joy-newsletter-card">
+                <div class="joy-newsletter-card__art" aria-hidden="true"></div>
+                @await Component.InvokeAsync(typeof(NewsLetterBoxViewComponent))
+            </div>
+        </div>
+    </section>
+    @*Joy: the sky part of the footer with a wavy top edge*@
+    <div class="joy-footer-body">
+        <section class="footer-upper">
+            <div class="joy-footer-about">
+                <div class="joy-footer-about__name">@Model.StoreName</div>
+                @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "joy_footer_about", additionalData = Model })
+                <div class="footer-block follow-us">
+                    <div class="social">
+                        <h2 class="title">
+                            @T("Footer.FollowUs")
+                        </h2>
+                        @await Component.InvokeAsync(typeof(SocialButtonsViewComponent))
+                    </div>
+                </div>
+            </div>
+            @await Component.InvokeAsync(typeof(FooterMenuViewComponent))
+        </section>
+        <section class="joy-payments-row">
+            <div class="joy-container">
+                <ul class="joy-payments" aria-label="@joyPaymentsLabel">
+                    @foreach (var (joyPaymentFile, joyPaymentName) in joyPayments)
+                    {
+                        <li><img src="@(joyPaymentsPath + joyPaymentFile + ".svg")" alt="@joyPaymentName" height="34" loading="lazy" /></li>
+                    }
+                </ul>
+            </div>
+        </section>
+        <section class="footer-lower">
+            <div class="footer-info">
+                <span class="footer-disclaimer">@T("Content.CopyrightNotice", DateTime.Now.Year, Model.StoreName)</span>
+                @if (Model.DisplayTaxShippingInfoFooter)
+                {
+                    var inclTax = await workContext.GetTaxDisplayTypeAsync() == TaxDisplayType.IncludingTax;
+                    <span class="footer-tax-shipping">
+                        @T(inclTax ? "Footer.TaxShipping.InclTax" : "Footer.TaxShipping.ExclTax", await NopUrl.RouteTopicUrlAsync("shippinginfo"))
+                    </span>
+                }
+            </div>
+            <div class="footer-credits">
+                @if (!Model.HidePoweredByNopCommerce)
+                {
+                    <div class="footer-powered-by">
+                        @*Would you like to remove the "Powered by nopCommerce" link in the bottom of the footer?
+                            Please find more info at https://www.nopcommerce.com/nopcommerce-copyright-removal-key*@
+                        Powered by <a href="@(OfficialSite.Main)" target="_blank" @(Model.IsHomePage ? string.Empty : "rel=nofollow")>nopCommerce</a>
+                    </div>
+                }
+                @*Joy: theme credit, nofollow on every page; the store owner can remove it on the plugin's configure page*@
+                @if (!joyHideThemeCredit)
+                {
+                    <div class="footer-designed-by">
+                        @joyDesignedBy <a href="https://www.foxnetsoft.com/" target="_blank" rel="nofollow noopener">FoxNetSoft</a>
+                    </div>
+                }
+            </div>
+            @await Component.InvokeAsync(typeof(StoreThemeSelectorViewComponent))
+        </section>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.Footer, additionalData = Model })
+    </div>
+</footer>
+
+<script asp-location="Footer">
+    $(function() {
+        $('.block .title').on('click', function () {
+            var e = window, a = 'inner';
+            if (!('innerWidth' in window)) {
+                a = 'client';
+                e = document.documentElement || document.body;
+            }
+            var result = { width: e[a + 'Width'], height: e[a + 'Height'] };
+            //Joy: side blocks collapse below 1024px (the breakpoint of the Joy two-column layout)
+            if (result.width < 1024) {
+                $(this).siblings('.listbox').slideToggle('slow');
+            }
+        });
+    });
+</script>

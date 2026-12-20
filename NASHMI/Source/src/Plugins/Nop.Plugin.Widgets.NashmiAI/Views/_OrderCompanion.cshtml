@@ -1,0 +1,10 @@
+@model int
+@inject Nop.Core.IWorkContext Work
+@inject Nop.Services.Configuration.ISettingService Settings
+@{
+    if (!await Settings.GetSettingByKeyAsync<bool>("nashmiaisettings.enabled")) return;
+    Context.Response.Headers.CacheControl = "private, no-store";
+    var arabic = (await Work.GetWorkingLanguageAsync()).LanguageCulture.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+}
+@await Html.PartialAsync("~/Plugins/Widgets.NashmiAI/Views/Assistant.cshtml", arabic)
+@await Html.PartialAsync("~/Plugins/Widgets.NashmiAI/Views/_Receipt.cshtml", Model)

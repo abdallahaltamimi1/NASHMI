@@ -1,0 +1,39 @@
+.nashmi-offers { margin-block:clamp(1.5rem,4vw,3.5rem); text-align:start; }
+.offers-heading {
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
+  gap:1.5rem 3rem; padding:clamp(1.5rem,5vw,3.5rem);
+  background:linear-gradient(120deg,#101211,#142c22); color:#f5f5f5;
+  border-block-end:4px solid #ce263b; border-radius:1rem;
+}
+.offers-heading h1 { color:#fff; font-size:clamp(2rem,5.3vw,4rem); margin:0 0 .5rem; }
+.offers-heading p { max-width:47ch; font-size:1.05rem; margin-block:0 1.3rem; line-height:1.65; }
+.offers-heading img { width:clamp(9rem,22vw,16rem); height:auto; }
+.offers-cart,.offer-copy {
+  display:inline-flex; align-items:center; justify-content:center; min-height:2.8rem;
+  padding:.6rem 1.15rem; border:0; border-radius:.45rem; background:#176344;
+  color:#fff; font:inherit; font-weight:700; cursor:pointer;
+}
+.offers-cart { background:#f5f5f5; color:#101211; }
+.offers-cart:hover,.offer-copy:hover { background:#ce263b; color:#fff; }
+.offer-copy[hidden] { display:none; }
+.offers-list {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));
+  gap:1.25rem; padding:0; margin:1.5rem 0 0; list-style:none;
+}
+.offer-card {
+  display:flex; flex-direction:column; gap:.55rem; padding:clamp(1rem,2.6vw,1.65rem);
+  border:1px solid #dedad2; border-block-start:3px solid #c9aa6b; border-radius:.85rem;
+  background:#fff; box-shadow:0 .35rem 1.2rem #1012110b;
+}
+.offer-card h2 { font-size:1.15rem; margin:0; }
+.offer-card p { margin:0; color:#2f3934; }
+.offer-card .offer-amount { color:#176344; font-size:clamp(1.65rem,4vw,2.35rem); font-weight:800; line-height:1.25; }
+.offer-code-row { display:flex; flex-wrap:wrap; gap:.5rem; margin-block-start:auto; padding-block-start:.7rem; }
+.offer-code-row .offer-code {
+  flex:1 1 8rem; min-width:0; width:100%; min-height:2.8rem; color:#101211;
+  background:#f4f5f4; border:1px dashed #8b9b90; border-radius:.45rem;
+  text-align:center; font-family:monospace; font-size:1rem; font-weight:700;
+}
+.offer-status { min-height:1.4em; font-size:.875rem; }
+.offers-empty { padding:1.5rem 0; }
+.nashmi-offers :focus-visible { outline:3px solid #ce263b; outline-offset:3px; }

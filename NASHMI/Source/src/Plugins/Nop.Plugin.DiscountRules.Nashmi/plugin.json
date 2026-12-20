@@ -1,0 +1,13 @@
+{
+  "Group": "Discount requirements",
+  "FriendlyName": "NASHMI campaign eligibility",
+  "SystemName": "DiscountRequirement.NashmiCampaign",
+  "Version": "5.00.1",
+  "SupportedVersions": [
+    "5.00"
+  ],
+  "Author": "NASHMI",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.DiscountRules.Nashmi.dll",
+  "Description": "One campaign coupon per cart and first-order validation for the welcome campaign."
+}

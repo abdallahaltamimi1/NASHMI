@@ -1,0 +1,63 @@
+@model SandboxSetupModel
+
+<form method="post" action="@Url.RouteUrl(PayPalCommerceDefaults.Route.Configuration)" autocomplete="off">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="UseSandbox" value="true" />
+    <div class="card card-default">
+        <div class="card-header">PayPal Sandbox credentials</div>
+        <div class="card-body">
+            @if (Model.Verified)
+            {
+                <div class="alert alert-success" role="status">PayPal Sandbox verified. Settings saved on this computer.</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.Error))
+            {
+                <div class="alert alert-danger" role="alert">@Model.Error</div>
+            }
+            <div class="form-check mb-3">
+                <input type="checkbox" class="form-check-input" id="sandbox-mode" checked disabled />
+                <label class="form-check-label" for="sandbox-mode">Sandbox mode</label>
+            </div>
+            @if (Model.HasCredentials)
+            {
+                <p>Credentials are saved. Leave both fields blank to verify the saved credentials, or fill both to replace them.</p>
+            }
+            <div class="form-group">
+                <label for="sandbox-client-id">Client ID</label>
+                <input type="password" class="form-control" id="sandbox-client-id" name="ClientId"
+                       maxlength="256" autocomplete="new-password" spellcheck="false" />
+            </div>
+            <div class="form-group">
+                <label for="sandbox-client-secret">Client Secret</label>
+                <input type="password" class="form-control" id="sandbox-client-secret" name="ClientSecret"
+                       maxlength="256" autocomplete="new-password" spellcheck="false" />
+            </div>
+
+            <details class="mb-3" open="@Model.EnableCheckout">
+                <summary>Optional Sandbox checkout setup</summary>
+                <p class="mt-2">Enter the Sandbox merchant details and the callback registered for payment capture. Checkout also requires activation in Payment methods.</p>
+                <div class="form-group">
+                    <label for="sandbox-merchant">Sandbox business Merchant ID</label>
+                    <input type="text" class="form-control" id="sandbox-merchant" name="MerchantId"
+                           maxlength="40" value="@Model.MerchantId" />
+                </div>
+                <div class="form-group">
+                    <label for="sandbox-webhook">Registered HTTPS webhook URL</label>
+                    <input type="url" class="form-control" id="sandbox-webhook" name="WebhookUrl"
+                           maxlength="1024" value="@Model.WebhookUrl" />
+                </div>
+                <div class="form-group">
+                    <label for="sandbox-rate">USD per 1 JOD</label>
+                    <input type="text" class="form-control" id="sandbox-rate" name="UsdPerJod"
+                           maxlength="16" inputmode="decimal" value="@Model.UsdPerJod" />
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="sandbox-checkout" name="EnableCheckout"
+                           value="true" checked="@Model.EnableCheckout" />
+                    <label class="form-check-label" for="sandbox-checkout">Allow Sandbox checkout after webhook verification</label>
+                </div>
+            </details>
+            <button type="submit" class="btn btn-primary">Save and verify Sandbox</button>
+        </div>
+    </div>
+</form>

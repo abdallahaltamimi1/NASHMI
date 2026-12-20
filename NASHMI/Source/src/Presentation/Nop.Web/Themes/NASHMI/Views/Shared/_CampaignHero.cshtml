@@ -1,0 +1,23 @@
+@{
+    var arabic = await Html.ShouldUseRtlThemeAsync();
+    const string art = "/Themes/NASHMI/Content/images/campaign";
+}
+<section class="campaign" aria-labelledby="campaign-title">
+    <div class="campaign-stage" dir="ltr" aria-hidden="true">
+        <img class="campaign-scene" src="@art/match-night-2039.webp" srcset="@art/match-night-1100.webp 1100w, @art/match-night-2039.webp 2039w"
+             sizes="100vw" width="2039" height="771" fetchpriority="high" alt="" />
+        <div class="campaign-lineup">
+            <img class="match-lineup" src="@art/match-night-11.webp" width="1752" height="706" fetchpriority="high" alt="" />
+        </div>
+    </div>
+    <span class="nashmi-visually-hidden">@(arabic ? "موسى التعمري على اليسار، عامر شفيع في الوسط، ويزن النعيمات على اليمين" : "Mousa Al-Tamari on the left, Amer Shafi in the centre and Yazan Al-Naimat on the right")</span>
+    <div class="campaign-copy">
+        <h1 id="campaign-title">@(arabic ? "رحلة حلم وطن" : "A nation’s football dream")</h1>
+        <p>@(arabic ? "الطريق إلى كأس العالم 2030" : "The road to World Cup 2030")</p>
+        <div class="campaign-actions">
+            <a href="#shop"><span class="n-icon n-icon-cart" aria-hidden="true"></span>@(arabic ? "تسوق الآن" : "Shop Now")</a>
+            <a href="#journey-title">@(arabic ? "اكتشف الرحلة" : "Explore the journey") <span aria-hidden="true">↓</span></a>
+        </div>
+    </div>
+</section>
+<script asp-location="Footer" src="~/Themes/NASHMI/Content/js/campaign.js"></script>

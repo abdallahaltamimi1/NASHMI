@@ -1,0 +1,86 @@
+@model HeaderLinksModel
+@using Nop.Core.Domain.Customers
+@using Nop.Services.Helpers
+@inject IWebHelper webHelper
+@{
+    var rtl = await Html.ShouldUseRtlThemeAsync();
+    var account = rtl ? "الحساب" : "Account";
+    var cart = T(NopRouteNames.General.CART);
+}
+<div class="match-links">
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderLinksBefore, additionalData = Model })
+    <details class="match-account">
+        <summary class="match-tool" aria-label="@account" aria-controls="match-account-links">
+            <span class="match-icon user-mark" aria-hidden="true"></span>
+            <span class="account-caption">@account</span>
+        </summary>
+        <nav id="match-account-links" aria-label="@account">
+            @if (Model.IsAuthenticated)
+            {
+                <a href="@Url.RouteUrl(NopRouteNames.General.CUSTOMER_INFO)" class="ico-account">@T("Account.MyAccount")</a>
+                <a href="@Url.RouteUrl(NopRouteNames.General.CUSTOMER_ORDERS)">@T("Nashmi.Footer.Orders")</a>
+                @if (Model.WishlistEnabled)
+                {
+                    <a href="@Url.RouteUrl(NopRouteNames.General.WISHLIST)">@T("Wishlist") <span class="wishlist-qty">@Model.WishlistItems</span></a>
+                }
+                @if (Model.ShoppingCartEnabled)
+                {
+                    <a href="@Url.RouteUrl(NopRouteNames.General.CART)">@cart <span class="cart-qty">@Model.ShoppingCartItems</span></a>
+                }
+            }
+            else
+            {
+                var returnUrl = Context.Request.Query.TryGetValue("returnUrl", out var url) && !StringValues.IsNullOrEmpty(url)
+                    ? url.ToString() : webHelper.GetRawUrl(Context.Request);
+                <a href="@Url.RouteUrl(NopRouteNames.General.LOGIN, new { returnUrl })" class="ico-login">@T("Account.Login")</a>
+                @if (Model.RegistrationType != UserRegistrationType.Disabled)
+                {
+                    <a href="@Url.RouteUrl(NopRouteNames.Standard.REGISTER, new { returnUrl })" class="ico-register">@(rtl ? "إنشاء حساب" : "Register")</a>
+                }
+            }
+            @if (Model.AllowPrivateMessages)
+            {
+                <a href="@Url.RouteUrl(NopRouteNames.Standard.PRIVATE_MESSAGES, new { tab = "" })" class="ico-inbox">@T("PrivateMessages.Inbox") <span class="inbox-unread">@Model.UnreadPrivateMessages</span></a>
+            }
+            @if (Model.IsAuthenticated)
+            {
+                <a href="@Url.RouteUrl(NopRouteNames.Standard.LOGOUT)" class="ico-logout">@T("Account.Logout")</a>
+            }
+        </nav>
+    </details>
+    @if (Model.WishlistEnabled)
+    {
+        <a class="match-tool" href="@Url.RouteUrl(NopRouteNames.General.WISHLIST)">
+            <span class="match-icon heart-mark" aria-hidden="true"></span>
+            <span class="nashmi-visually-hidden">@T("Wishlist")</span>
+            <span class="wishlist-qty" aria-live="polite">@Model.WishlistItems</span>
+        </a>
+    }
+    @if (Model.ShoppingCartEnabled)
+    {
+        <a class="match-tool" id="topcartlink" href="@Url.RouteUrl(NopRouteNames.General.CART)">
+            <span class="match-icon bag-mark" aria-hidden="true"></span>
+            <span class="nashmi-visually-hidden">@cart</span>
+            <span class="cart-qty" aria-live="polite">@Model.ShoppingCartItems</span>
+        </a>
+    }
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderLinksAfter, additionalData = Model })
+</div>
+@if (Model.AllowPrivateMessages && !string.IsNullOrEmpty(Model.AlertMessage))
+{
+    <script asp-location="Footer">
+        $(function () {
+            displayPopupNotification('@Html.Raw(JavaScriptEncoder.Default.Encode(Model.AlertMessage))', 'success', false);
+        });
+    </script>
+}
+@if (Model.ShoppingCartEnabled)
+{
+    <script asp-location="Footer">
+        $(function () {
+            AjaxCart.init(@Model.UsePopupNotifications.ToString().ToLowerInvariant(),
+                '.match-links .cart-qty', '.match-links .wishlist-qty', '#flyout-cart',
+                { AjaxCartFailure: '@Html.Raw(JavaScriptEncoder.Default.Encode(T("AjaxCart.Failure").Text))' });
+        });
+    </script>
+}

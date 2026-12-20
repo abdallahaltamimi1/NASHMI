@@ -1,0 +1,18 @@
+@model MenuItemModel
+@{
+    // NASHMI has native Admin and Customer accounts; vendor recruitment is not a storefront offering.
+    if (string.Equals(Model.Url?.TrimEnd('/'), "/vendor/apply", StringComparison.OrdinalIgnoreCase)) { return; }
+    var labels = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+        ["/about-us"] = "Nashmi.Footer.About", ["/contactus"] = "Nashmi.Footer.Contact", ["/privacy-notice"] = "Nashmi.Footer.Privacy",
+        ["/conditions-of-use"] = "Nashmi.Footer.Terms", ["/shipping-returns"] = "Nashmi.Footer.Shipping", ["/order/history"] = "Nashmi.Footer.Orders",
+        ["/customer/info"] = "Account.MyAccount", ["/wishlist"] = "Wishlist", ["/login"] = "Account.Login", ["/register"] = "Account.Register",
+        ["/search"] = "Search", ["/sitemap"] = "Sitemap", ["/newproducts"] = "Products.NewProducts",
+        ["/recentlyviewedproducts"] = "Products.RecentlyViewedProducts", ["/compareproducts"] = "Products.Compare.Title",
+        ["/customer/addresses"] = "Account.CustomerAddresses", ["/blog"] = "Blog", ["/cart"] = "ShoppingCart"
+    };
+    var label = Model.Title;
+    if (labels.TryGetValue(Model.Url ?? "", out var resource)) { label = T(resource).Text; }
+}
+<div class="footer-menu__item @Model.CssClass">
+    @if (!string.IsNullOrEmpty(Model.Url)) { <a href="@Model.Url" class="footer-menu__link">@label</a> } else { @label }
+</div>

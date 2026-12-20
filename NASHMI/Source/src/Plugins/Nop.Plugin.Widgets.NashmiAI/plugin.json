@@ -1,0 +1,11 @@
+{
+  "Group": "Widgets",
+  "FriendlyName": "NASHMI AI | رفيق النشمي",
+  "SystemName": "Widgets.NashmiAI",
+  "Version": "5.00.1",
+  "SupportedVersions": ["5.00"],
+  "Author": "NASHMI",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.Widgets.NashmiAI.dll",
+  "Description": "Read-only catalog assistance powered by local Ollama."
+}

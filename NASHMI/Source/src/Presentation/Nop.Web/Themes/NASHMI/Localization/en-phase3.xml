@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Language Name="English">
+  <LocaleResource Name="account.login.welcome">
+    <Value>Welcome to NASHMI</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.newcustomer">
+    <Value>New to NASHMI?</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.returningcustomer">
+    <Value>Sign in</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.login.newcustomertext">
+    <Value>Create an account to track orders, save your favourite products and manage your addresses.</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.register">
+    <Value>Create an account</Value>
+  </LocaleResource>
+  <LocaleResource Name="account.register.button">
+    <Value>Create account</Value>
+  </LocaleResource>
+  <LocaleResource Name="contactus.button">
+    <Value>Send message</Value>
+  </LocaleResource>
+  <LocaleResource Name="pagetitle.contactus">
+    <Value>Contact NASHMI</Value>
+  </LocaleResource>
+  <LocaleResource Name="products.recentlyviewedproducts">
+    <Value>Recently viewed</Value>
+  </LocaleResource>
+</Language>

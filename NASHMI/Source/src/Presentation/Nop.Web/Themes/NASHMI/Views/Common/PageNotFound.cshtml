@@ -1,0 +1,15 @@
+@{
+    Layout = "_ColumnsOne";
+    NopHtml.AddTitleParts(T("PageTitle.PageNotFound").Text);
+    NopHtml.AppendPageCssClassParts("html-not-found-page");
+}
+<div class="page not-found-page">
+    <div class="page-title"><h1>@T("PageTitle.PageNotFound")</h1></div>
+    <div class="page-body">
+        <p>@T("Nashmi.Error.NotFound.Description")</p>
+        <div class="buttons">
+            <a class="nashmi-action" href="@Url.RouteUrl(NopRouteNames.General.HOMEPAGE)">@T("HomePage")</a>
+            <a class="button-2" href="@Url.RouteUrl(NopRouteNames.General.SEARCH)">@T("Search")</a>
+        </div>
+    </div>
+</div>

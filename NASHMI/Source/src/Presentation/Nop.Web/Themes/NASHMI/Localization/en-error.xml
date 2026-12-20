@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Language Name="English">
+  <LocaleResource Name="Nashmi.Error.NotFound.Description">
+    <Value>This page may have moved. Return to the store or use search to find a product.</Value>
+  </LocaleResource>
+</Language>

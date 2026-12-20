@@ -1,0 +1,80 @@
+@using Nop.Core.Domain.Discounts
+@using Nop.Services.Catalog
+@using Nop.Services.Discounts
+@using Nop.Services.Localization
+@inject IDiscountService DiscountService
+@inject IPriceFormatter PriceFormatter
+@inject ICategoryService CategoryService
+@inject ILocalizationService Localization
+@{
+    Layout = "_ColumnsOne";
+    NopHtml.AddTitleParts(T("Nashmi.Offers.Title").Text);
+    NopHtml.AddCssFileParts("~/Themes/NASHMI/Content/css/offers.css");
+    NopHtml.AddScriptParts(ResourceLocation.Footer, "~/Themes/NASHMI/Content/js/offers.js");
+    const string marker = "NASHMI Phase 4 | ";
+    var campaigns = (await DiscountService.GetAllDiscountsAsync()).Where(discount =>
+        discount.RequiresCouponCode && !string.IsNullOrWhiteSpace(discount.CouponCode) &&
+        discount.AdminComment?.StartsWith(marker, StringComparison.Ordinal) == true).OrderBy(discount => discount.Id);
+}
+<section class="nashmi-offers" aria-labelledby="offers-title">
+    <header class="offers-heading">
+        <div>
+            <h1 id="offers-title">@T("Nashmi.Offers.Title")</h1>
+            <p>@T("Nashmi.Offers.Instructions")</p>
+            <a class="offers-cart" href="@Url.RouteUrl(NopRouteNames.General.CART)">@T("ShoppingCart")</a>
+        </div>
+        <img src="~/Themes/NASHMI/Content/images/nashamafanmark.svg" width="792" height="325" alt="NASHMI | نشمي" />
+    </header>
+    @if (!campaigns.Any())
+    {
+        <p class="offers-empty">@T("Nashmi.Offers.Empty")</p>
+    }
+    else
+    {
+        <ul class="offers-list">
+            @foreach (var offer in campaigns)
+            {
+                var key = offer.AdminComment[marker.Length..];
+                var amount = offer.UsePercentage
+                    ? string.Format(CultureInfo.CurrentCulture, T("Nashmi.Offers.Percent").Text, offer.DiscountPercentage.ToString("0.##"))
+                    : string.Format(CultureInfo.CurrentCulture, T("Nashmi.Offers.Fixed").Text, await PriceFormatter.FormatPriceAsync(offer.DiscountAmount));
+                var scope = T("Nashmi.Offers.Scope." + offer.DiscountType).Text;
+                if (offer.DiscountType == DiscountType.AssignedToCategories)
+                {
+                    var assigned = await CategoryService.GetCategoriesByAppliedDiscountAsync(offer.Id);
+                    var names = new List<string>();
+                    foreach (var category in assigned)
+                        names.Add(await Localization.GetLocalizedAsync(category, model => model.Name));
+                    scope = names.Count > 0 ? string.Join(" · ", names) : T("Nashmi.Offers.Scope.AssignedToCategories").Text;
+                }
+                <li class="offer-card">
+                    <h2>@T("Nashmi.Offers.Campaign." + key)</h2>
+                    <p class="offer-amount">@amount</p>
+                    <p>@scope</p>
+                    @if (key == "welcome")
+                    {
+                        <p>@T("Nashmi.Offers.FirstOrder")</p>
+                    }
+                    @if (offer.DiscountLimitation == DiscountLimitationType.NTimesOnly)
+                    {
+                        <p>@string.Format(T("Nashmi.Offers.TotalLimit").Text, offer.LimitationTimes)</p>
+                    }
+                    @if (offer.DiscountLimitation == DiscountLimitationType.NTimesPerCustomer)
+                    {
+                        <p>@string.Format(T("Nashmi.Offers.CustomerLimit").Text, offer.LimitationTimes)</p>
+                    }
+                    @if (offer.EndDateUtc is DateTime end)
+                    {
+                        <p>@string.Format(T("Nashmi.Offers.End").Text, end.ToString("u", CultureInfo.InvariantCulture))</p>
+                    }
+                    <div class="offer-code-row">
+                        <input class="offer-code" type="text" aria-label="@T("ShoppingCart.DiscountCouponCode")" value="@offer.CouponCode" dir="ltr" readonly />
+                        <button class="offer-copy" type="button" data-copy hidden>@T("Nashmi.Offers.Copy")</button>
+                    </div>
+                    <p class="offer-status" role="status" data-copied="@T("Nashmi.Offers.Copied")"
+                       data-select="@T("Nashmi.Offers.Select")"></p>
+                </li>
+            }
+        </ul>
+    }
+</section>

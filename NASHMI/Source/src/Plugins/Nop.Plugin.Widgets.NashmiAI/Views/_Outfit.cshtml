@@ -1,0 +1,36 @@
+@model int
+@using Nop.Core.Domain.Orders
+@inject Nop.Core.IWorkContext Work
+@inject Nop.Core.IStoreContext Stores
+@inject Nop.Services.Orders.IShoppingCartService Carts
+@inject Nop.Services.Catalog.IProductService Products
+@inject Nop.Services.Catalog.IProductAttributeParser Attributes
+@{
+    // The mini cart is refreshed by nopCommerce after each successful add.
+    // Read all lines, including those outside its visible product limit.
+    var lines = new List<object>();
+    if (Model > 0)
+    {
+        try
+        {
+            var customer = await Work.GetCurrentCustomerAsync();
+            var store = await Stores.GetCurrentStoreAsync();
+            var cart = await Carts.GetShoppingCartAsync(customer, ShoppingCartType.ShoppingCart, store.Id);
+            var products = (await Products.GetProductsByIdsAsync(cart.Select(i => i.ProductId).Distinct().ToArray()))
+                .ToDictionary(p => p.Id);
+            foreach (var item in cart.OrderBy(i => i.UpdatedOnUtc).ThenBy(i => i.Id))
+            {
+                if (!products.TryGetValue(item.ProductId, out var product) || product.Deleted) continue;
+                var variant = string.IsNullOrEmpty(item.AttributesXml) ? null :
+                    await Attributes.FindProductAttributeCombinationAsync(product, item.AttributesXml);
+                lines.Add(new { line = item.Id, quantity = item.Quantity, sku = product.Sku, variant = variant?.Sku });
+            }
+        }
+        catch (Exception)
+        {
+            // An optional outfit lookup must never fail the native mini cart.
+            return;
+        }
+    }
+}
+<template data-companion-items="@System.Text.Json.JsonSerializer.Serialize(lines)"></template>

@@ -1,0 +1,27 @@
+@using Nop.Web.Infrastructure
+@{
+ var atHome = Context.Request.Path.Value?.Trim('/') is "" or "en" or "ar";
+ var atOffers = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "NashmiOffers", StringComparison.OrdinalIgnoreCase);
+ var offersUrl = Url.RouteUrl("NashmiOffers");
+ var atAllProducts = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "NashmiCatalog", StringComparison.OrdinalIgnoreCase);
+ var allProductsTitle = await Html.ShouldUseRtlThemeAsync() ? "جميع المنتجات" : "All Products";
+}
+<nav class="approved-navigation" aria-label="@T("Nashmi.Navigation")">
+ <button type="button" class="approved-menu-toggle" aria-controls="approved-menu" aria-expanded="false">@T("Nashmi.Navigation") <span aria-hidden="true">☰</span></button>
+ <div id="approved-menu" class="approved-menu @(offersUrl != null ? "has-offers" : "")">
+ <a class="approved-nav-link @(atHome ? "is-active" : "")" aria-current="@(atHome ? "page" : null)" href="@Url.RouteUrl(NopRouteNames.General.HOMEPAGE)"><span class="n-icon n-icon-home" aria-hidden="true"></span>@T("HomePage")</a>
+ <a class="approved-nav-link @(atAllProducts ? "is-active" : "")" aria-current="@(atAllProducts ? "page" : null)" href="@Url.RouteUrl(NashmiCatalogRoutes.AllProducts)">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+    @allProductsTitle
+ </a>
+ @await Html.PartialAsync("_NashmiCategoryItems", "nav")
+ @if (offersUrl != null)
+ {
+ <a class="approved-nav-link @(atOffers ? "is-active" : "")" aria-current="@(atOffers ? "page" : null)" href="@offersUrl">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4z"/><circle cx="8" cy="8" r="1.4"/></svg>
+    @T("Nashmi.Offers.Title")
+ </a>
+ }
+ </div>
+</nav>
+<script src="~/Themes/NASHMI/Content/js/approved.js" asp-location="Footer"></script>

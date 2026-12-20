@@ -1,0 +1,39 @@
+@model string
+@using Nop.Services.Catalog
+@using Nop.Services.Configuration
+@using Nop.Services.Media
+@inject ISettingService settings
+@inject ICategoryService categories
+@inject IPictureService pictures
+@{
+    // Bind these four merchandising slots to real categories through native All settings.
+    var slots = new[] { "jerseys", "sportswear", "footwear", "accessories" };
+}
+@foreach (var slot in slots)
+{
+    var categoryId = await settings.GetSettingByKeyAsync<int>($"nashmi.category.{slot}.id");
+    var category = categoryId > 0 ? await categories.GetCategoryByIdAsync(categoryId) : null;
+    var visible = category is { Published: true, Deleted: false };
+    var title = T($"Nashmi.Category.{slot}").Text;
+    var href = visible
+        ? await NopUrl.RouteGenericUrlAsync(category)
+        : Url.RouteUrl(NopRouteNames.General.SEARCH, new { q = title });
+    if (Model == "cards")
+    {
+        <a class="approved-category category-@slot" href="@href">
+            @if (visible && category.PictureId > 0) {
+                <span class="category-media"><img class="category-catalog-photo" src="@await pictures.GetPictureUrlAsync(category.PictureId, 400)" alt="@title" width="400" height="400" loading="lazy" /></span>
+            } else {
+                <span class="category-media category-media-pending"><span class="n-icon n-icon-@slot" aria-hidden="true"></span></span>
+            }
+            <span class="category-caption"><span>@title
+                @if (await Html.ShouldUseRtlThemeAsync()) { <small lang="en" dir="ltr">@slot</small> }
+            </span><span class="direction-arrow" aria-hidden="true">→</span></span>
+        </a>
+    }
+    else
+    {
+        var selected = category != null && string.Equals(Context.Request.Path.Value?.TrimEnd('/'), href?.TrimEnd('/'), StringComparison.OrdinalIgnoreCase);
+        <a class="approved-nav-link @(selected ? "is-active" : "")" href="@href" aria-current="@(selected ? "page" : null)"><span class="n-icon n-icon-@slot" aria-hidden="true"></span>@title</a>
+    }
+}

@@ -1,0 +1,109 @@
+@model (string Key, string Title, List<ProductOverviewModel> Products, string CollectionUrl)
+@using Nop.Services.Catalog
+@using Nop.Services.Configuration
+@inject ICategoryService categories
+@inject IProductTagService tags
+@inject ISettingService settings
+@{
+    var rtl = await Html.ShouldUseRtlThemeAsync();
+    var titleId = Model.Key == "featured" ? "featured-title" : $"catalog-{Model.Key}-title";
+    var trackId = $"products-{Model.Key}";
+    var categoryIds = await categories.GetProductCategoryIdsAsync(Model.Products.Select(p => p.Id).ToArray());
+    var jerseys = await settings.GetSettingByKeyAsync<int>("nashmi.category.jerseys.id");
+    var apparel = await settings.GetSettingByKeyAsync<int>("nashmi.category.sportswear.id");
+    var shoes = await settings.GetSettingByKeyAsync<int>("nashmi.category.footwear.id");
+    var labels = new[] {
+        "2026 · " + T("Nashmi.Collection.History").Text,
+        "2027 · " + T("Nashmi.Collection.Glory").Text,
+        "2030 · " + T("Nashmi.Collection.Future").Text,
+        T("Nashmi.Forever.Short").Text
+    };
+    var chapters = new List<int>();
+    foreach (var chapter in new[] { "history", "glory", "future", "identity" })
+    {
+        chapters.Add(await settings.GetSettingByKeyAsync<int>($"nashmi.collection.{chapter}.tagid"));
+    }
+
+    // Give each row a different opening four, keeping the complete eligible list behind it.
+    if (Context.Items["Nashmi.OpeningProducts"] is not HashSet<int> shown)
+    {
+        shown = new HashSet<int>();
+        Context.Items["Nashmi.OpeningProducts"] = shown;
+    }
+    var ranks = new Dictionary<int, (int Tier, int Chapter)>();
+    foreach (var product in Model.Products)
+    {
+        var ids = categoryIds.TryGetValue(product.Id, out var assigned) ? assigned : Array.Empty<int>();
+        var productTags = await tags.GetAllProductTagsByProductIdAsync(product.Id);
+        var chapter = productTags.Select(tag => chapters.IndexOf(tag.Id)).Where(i => i >= 0).DefaultIfEmpty(chapters.Count).Min();
+        var tier = ids.Contains(jerseys) ? 0 : ids.Contains(apparel) ? 1 : 2;
+        ranks[product.Id] = (tier, chapter);
+    }
+
+    // Reserve new sportswear for New, and lead Gold with the different tournament stories.
+    var ranked = Model.Products.OrderBy(p => ranks[p.Id].Tier)
+        .ThenBy(p => Model.Key == "featured" && p.MarkAsNew && ranks[p.Id].Tier == 1)
+        .ThenBy(p => ranks[p.Id].Chapter);
+    var leads = new HashSet<int>();
+    if (Model.Key == "gold")
+    {
+        leads = ranked.Where(p => !shown.Contains(p.Id) && ranks[p.Id].Tier < 2 && ranks[p.Id].Chapter < 3)
+            .GroupBy(p => ranks[p.Id].Chapter).Select(group => group.First().Id).ToHashSet();
+    }
+    else if (Model.Key == "new")
+    {
+        // Include both footwear and accessories if space remains after apparel.
+        bool IsShoe(ProductOverviewModel p) => categoryIds.TryGetValue(p.Id, out var ids) && ids.Contains(shoes);
+        leads = Model.Products.Where(p => !shown.Contains(p.Id) && ranks[p.Id].Tier == 2)
+            .GroupBy(IsShoe).Select(group => group.First().Id).ToHashSet();
+        leads.UnionWith(ranked.Where(p => ranks[p.Id].Tier < 2).Select(p => p.Id));
+    }
+    var ordered = ranked.OrderBy(p => shown.Contains(p.Id))
+        .ThenByDescending(p => leads.Contains(p.Id))
+        .ThenBy(p => Model.Key == "gold" && (ranks[p.Id].Chapter >= 3 || ranks[p.Id].Tier == 2))
+        .ToList();
+    shown.UnionWith(ordered.Take(4).Select(p => p.Id));
+}
+<section class="product-grid home-page-product-grid approved-featured product-carousel catalog-selection-@Model.Key"
+         aria-labelledby="@titleId" aria-roledescription="@(rtl ? "عارض منتجات" : "carousel")"
+         data-page-label="@(rtl ? "الصفحة" : "Page")">
+    @if (Model.Key == "gold")
+    {
+        <div class="gold-campaign">
+            <h2 id="@titleId">@Model.Title</h2>
+            <a class="gold-collection-link" href="@Model.CollectionUrl">@(rtl ? "اكتشف المجموعة" : "Explore the collection") <span class="direction-arrow" aria-hidden="true">→</span></a>
+        </div>
+    }
+    else
+    {
+        <div class="carousel-heading">
+            <h2 id="@titleId" class="approved-section-title">@Model.Title</h2>
+            @if (Model.Key == "new")
+            {
+                <button type="button" class="carousel-advance" aria-controls="@trackId" hidden
+                        aria-label="@(rtl ? "المنتجات التالية" : "Next products")">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+                </button>
+            }
+        </div>
+    }
+    <div class="carousel-body">
+        <button type="button" class="carousel-arrow carousel-prev" aria-controls="@trackId" hidden
+                aria-label="@(rtl ? "المنتجات السابقة" : "Previous products")">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+        </button>
+        <div class="item-grid carousel-track" id="@trackId" tabindex="0" role="group" aria-labelledby="@titleId">
+            @foreach (var item in ordered)
+            {
+                var chapter = ranks[item.Id].Chapter;
+                ViewData["Nashmi.ChapterLabel"] = chapter < labels.Length ? labels[chapter] : null;
+                <div class="item-box">@await Html.PartialAsync("_ProductBox", item)</div>
+            }
+        </div>
+        <button type="button" class="carousel-arrow carousel-next" aria-controls="@trackId" hidden
+                aria-label="@(rtl ? "المنتجات التالية" : "Next products")">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+        </button>
+    </div>
+    <div class="carousel-pages" role="group" aria-label="@(rtl ? "صفحات المنتجات" : "Product pages")"></div>
+</section>

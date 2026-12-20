@@ -1,0 +1,241 @@
+/* Full-bleed storytelling for the public AboutUs topic only. */
+.html-about-story #main { width: 100%; max-width: none; padding: 0; }
+.html-about-story #ph-topic { margin: 0; }
+.ns-story {
+  --ink: #071f19;
+  --gold: #f2cf88;
+  --green: #156445;
+  --space: clamp(2rem,4.3vw,4.75rem);
+  --edge: max(5vw, (100% - 92rem) / 2);
+  background: #f6f7f3;
+  color: var(--ink);
+  text-align: start;
+  font: 400 clamp(1rem,1.16vw,1.19rem)/1.6 var(--nashmi-font);
+}
+.ns-story .ns-frame { padding-inline: var(--edge); }
+.ns-story :is(h1,h2,h3,p) { color: inherit; margin: 0; }
+.ns-story p { text-align: start; }
+.ns-story button { font: inherit; border: 0; background: none; color: inherit; padding: 0; }
+.ns-story :is(h1,h2,h3,:where(.ns-years) button,:where(.ns-close nav) a) {
+  font: 800 clamp(2rem,3.7vw,4rem)/1 var(--nashmi-display);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+html[dir=ltr] .ns-story :is(h1,h2,h3,.ns-years button,.ns-close nav a) {
+  font-family: Bahnschrift, "Arial Narrow", sans-serif;
+  font-style: italic;
+  font-variation-settings: "wdth" 80, "wght" 700;
+  text-transform: uppercase;
+}
+html[dir=rtl] .ns-story :is(h1,h2,h3,.ns-years button,.ns-close nav a) { line-height: 1.3; letter-spacing: normal; }
+.ns-story .ns-kicker, .ns-story h2.ns-kicker {
+  color: var(--green);
+  font: 750 .85rem/1.5 var(--nashmi-font);
+  margin-bottom: .95rem;
+}
+html[dir=ltr] .ns-story .ns-kicker { letter-spacing: .135em; text-transform: uppercase; }
+.ns-story :is(button,a,summary):focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.ns-story a { text-decoration: none; font-weight: 700; }
+.ns-story .ns-action, .ns-story .ns-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font: 700 1rem/1.4 var(--nashmi-font);
+  margin-top: 1.35rem;
+  min-height: 44px;
+}
+.ns-story .ns-action {
+  padding: .85rem 1.25rem;
+  background: var(--green);
+  border: 1px solid #ffffff59;
+  border-radius: 6px;
+  color: white;
+}
+.ns-story .ns-action:hover { background: #0d5036; }
+.ns-story button.ns-action:focus-visible { outline-color: var(--green); }
+.ns-story .ns-link { color: var(--green); border-bottom: 2px solid currentColor; }
+.ns-story .ns-link:hover { color: var(--ink); }
+.ns-story :is(.ns-action,.ns-link) span { font: 500 1.35rem/1 Arial,sans-serif; }
+
+/* Keep the flag on the same side of the composition in both languages. */
+.ns-story :is(.ns-hero,.ns-close) {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #061812;
+  color: white;
+}
+.ns-story .ns-scene, .ns-story :is(.ns-hero,.ns-close)::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.ns-story :is(.ns-hero,.ns-close)::before { content: ""; z-index: -1; }
+.ns-story .ns-hero::before {
+  background: linear-gradient(90deg,#04130b0d 16%,#04130e38 36%,#041710ed 67%,#041710 100%);
+}
+.ns-hero .ns-frame { display: grid; align-items: center; min-height: clamp(32rem,43vw,49rem); padding-block: var(--space); }
+.ns-story .ns-hero-copy { width: 49%; margin-left: auto; margin-right: 0; }
+.ns-story .ns-hero .ns-kicker { color: var(--gold); }
+.ns-story .ns-hero h1 {
+  font-size: clamp(3.6rem,7.3vw,7.65rem);
+  line-height: .91;
+  margin-block: .2em .23em;
+}
+.ns-story h1 :is(span,em) { display: block; }
+.ns-story h1 em { font-style: inherit; color: var(--gold); font-size: .675em; line-height: 1.16; }
+.ns-story .ns-hero-copy > p:not(.ns-kicker) { max-width: 48ch; color: #eef3eb; }
+html[dir=rtl] .ns-story .ns-hero h1 { font-size: clamp(3.3rem,6.3vw,7rem); line-height: 1.15; }
+html[dir=rtl] .ns-hero-copy p { margin-inline-end: auto; }
+
+/* Chapter selector and one landscape spread. */
+.ns-journey { padding-block: var(--space); scroll-margin-top: 1rem; }
+.ns-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; padding-right: 5.5rem; }
+@media (min-width: 1780px) { .ns-heading { padding-right: 0; } }
+.ns-years { display: flex; flex: 0 1 54%; border-bottom: 1px solid #b4c4ba; }
+.ns-story .ns-years button {
+  flex: 1;
+  min-height: 48px;
+  padding: .6rem .25rem;
+  font-size: clamp(1.1rem,1.85vw,2rem);
+  color: #51655c;
+  border-bottom: 4px solid transparent;
+  margin-bottom: -1px;
+  font-variant-numeric: tabular-nums;
+}
+.ns-story .ns-years button:hover { color: var(--green); }
+.ns-story .ns-years button[aria-selected=true] { color: var(--green); border-bottom-color: currentColor; }
+.ns-chapter {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  background: var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+  color: white;
+}
+.ns-chapter + .ns-chapter { margin-top: 1rem; }
+.ns-journey:has(.ns-years:not([hidden])) .ns-chapter { margin-top: 0; }
+.ns-chapter > img {
+  width: 100%;
+  height: 100%;
+  min-height: clamp(20rem,26vw,26rem);
+  max-height: 30rem;
+  object-fit: cover;
+  clip-path: polygon(0 0,100% 0,91% 100%,0 100%);
+}
+html[dir=rtl] .ns-chapter > img { clip-path: polygon(9% 0,100% 0,100% 100%,0 100%); }
+.ns-chapter > div { padding: 2rem clamp(1.5rem,3.4vw,4rem) 2rem; padding-inline-start: 1.5rem; }
+.ns-story .ns-chapter .ns-kicker { display: block; color: var(--gold); margin-bottom: .55rem; }
+.ns-story .ns-chapter h3 { font-size: clamp(2rem,3.1vw,3.5rem); margin-bottom: 1rem; }
+.ns-story .ns-chapter p { color: #dce5de; }
+.ns-story .ns-chapter .ns-link { color: #a1e2bd; margin-top: 1rem; }
+.ns-story .ns-chapter .ns-link:hover { color: white; }
+
+/* The artwork itself carries the colours, lettering and terrace details. */
+.ns-story :is(.ns-split,.ns-showcase) {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: center;
+  column-gap: clamp(1.6rem,6vw,7rem);
+}
+.ns-story .ns-design { background: #e9ebe6; }
+.ns-design .ns-product { order: 2; position: relative; overflow: hidden; }
+.ns-product img { display: block; width: 100%; max-width: 36rem; margin: auto; mix-blend-mode: multiply; mask-image: linear-gradient(90deg,transparent,#000 11% 89%,transparent); }
+.ns-copy { padding-block: var(--space); }
+.ns-copy > h2 + p { margin-top: 1.2rem; max-width: 48ch; color: #32463d; }
+.ns-showcase { padding-block: var(--space); }
+.ns-showcase .ns-pitch { grid-column: 1; grid-row: 1; }
+.ns-pitch {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  background: #071a13 url('../images/campaign/match-night-2039.webp') center / cover;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 1.5rem 1rem;
+}
+.ns-pitch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#071e14a3,#03140944 65%,#031409ed);
+}
+.ns-player { height: clamp(16rem,21vw,22rem); width: 100%; display: grid; justify-items: center; }
+.ns-player :is(img,canvas) { height: 100%; width: auto; max-height: clamp(16rem,21vw,22rem); object-fit: contain; filter: drop-shadow(0 8px 6px #0006); }
+.ns-skills { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; }
+.ns-story .ns-skills button {
+  font-size: .92rem;
+  font-weight: 700;
+  color: white;
+  border: 1px solid #ffffff87;
+  border-radius: 5px;
+  padding: .5rem .95rem;
+  min-height: 44px;
+  background: #041912b3;
+}
+.ns-story .ns-skills button:is(:hover,[aria-pressed=true]) { background: var(--green); border-color: #bce4c6; }
+.ns-story .ns-values { color: white; background: #0b3428; padding-block: var(--space); }
+.ns-story .ns-values h2.ns-kicker { color: var(--gold); margin-bottom: 1.4rem; }
+.ns-values .ns-frame > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.ns-values section { padding-inline: 3vw; border-inline-start: 1px solid #ffffff47; }
+.ns-values section:first-child { padding-inline-start: 0; border: 0; }
+.ns-values section:last-child { padding-inline-end: 0; }
+.ns-story .ns-values h3 { font-size: clamp(1.75rem,2.7vw,3rem); }
+.ns-story .ns-values p { margin-top: .7rem; color: #e2ebe4; max-width: 39ch; }
+.ns-close .ns-frame { padding-block: clamp(3rem,6.6vw,8rem); }
+.ns-story .ns-close::before { background: linear-gradient(90deg,#041711f7,#041711b0 44%,#04171108 83%); }
+.ns-story .ns-close h2 { font-size: clamp(2.35rem,4.6vw,5rem); max-width: 14ch; }
+.ns-story .ns-close p { margin-block: 1rem 1.4rem; }
+.ns-story .ns-close nav { display: flex; flex-wrap: wrap; gap: 1rem clamp(1rem,2vw,2.75rem); }
+.ns-story .ns-close nav a { padding-block: .4rem; border-bottom: 2px solid #86cea9; font-size: clamp(1.25rem,2vw,2.15rem); color: white; }
+.ns-close nav span { font: 1.25rem Arial,sans-serif; color: #a1e2bd; }
+.ns-story .ns-close a:hover { color: #a1e2bd; }
+html[dir=rtl] .ns-story .ns-close::before { background: linear-gradient(270deg,#041711fa,#041711bf 44%,#04171112 85%); }
+.ns-story .ns-note { padding-block: 1.35rem; font-size: .88rem; color: #47594e; }
+.ns-note summary { cursor: pointer; font-weight: 700; color: var(--green); padding-block: .5rem; width: fit-content; }
+.ns-note details[open] { max-width: 75ch; }
+.ns-story .ns-note details :is(h2,h3) { font-size: 1.1rem; margin-block: .75rem; }
+.ns-note .nashmi-story-art { display: none; }
+
+@media (max-width: 850px) {
+  .ns-heading { display: block; }
+  .ns-years { margin-top: .75rem; }
+  .ns-story .ns-hero-copy { width: 57%; }
+  .ns-story .ns-hero::before { background: linear-gradient(90deg,transparent,#061911dc 55%,#061911); }
+  .ns-story .ns-hero h1 { font-size: 7.6vw; }
+  .ns-story :is(.ns-chapter,.ns-split,.ns-showcase) { grid-template-columns: 1fr; }
+  html[dir] .ns-story .ns-chapter > img { min-height: 0; height: 45vw; max-height: 20rem; clip-path: none; }
+  .ns-chapter > div { padding: 1.5rem; }
+  .ns-product img { max-width: 24rem; }
+  .ns-design .ns-copy { padding-bottom: 1rem; }
+  .ns-showcase .ns-pitch { grid-row: auto; }
+  .ns-showcase .ns-copy { padding: 0 0 1.5rem; }
+  .ns-values .ns-frame > div { grid-template-columns: 1fr; gap: 1.3rem; }
+  .ns-values section { border: 0; padding: 0; }
+}
+@media (max-width: 620px) {
+  .ns-story .ns-hero .ns-scene { height: 63%; object-position: 22% center; }
+  .ns-story .ns-hero::before { background: linear-gradient(transparent 15%,#061812 60%); }
+  .ns-hero .ns-frame { padding-top: 48vw; }
+  .ns-story .ns-hero-copy { width: 100%; }
+  .ns-story .ns-hero h1 { font-size: 13vw; }
+  html[dir=rtl] .ns-story .ns-hero h1 { font-size: 11.8vw; }
+  .ns-story .ns-hero .ns-kicker { font-size: .72rem; }
+  .ns-heading { padding-right: 0; }
+  .ns-story .ns-years button { font-size: clamp(.94rem,4.4vw,1.25rem); }
+  .ns-years { margin-right: min(25vw,6rem); }
+  html[dir=rtl] .ns-heading h2 { margin-right: min(25vw,6rem); }
+  .ns-story .ns-skills button { padding-inline: .65rem; font-size: .85rem; }
+  .ns-story .ns-close nav { display: grid; grid-template-columns: repeat(2,max-content); }
+  .ns-story .ns-close::before { background: #061812ac; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ns-story :is(.ns-link,.ns-action,.ns-years button,.ns-skills button) { transition: background-color .18s,color .18s,border-color .18s; }
+}

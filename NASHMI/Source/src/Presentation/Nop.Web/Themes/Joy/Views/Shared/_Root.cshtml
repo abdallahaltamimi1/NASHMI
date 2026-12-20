@@ -1,0 +1,49 @@
+﻿@using Nop.Core
+@using Nop.Services.Localization
+@using Nop.Services.Themes
+
+@inject IThemeContext themeContext
+@inject ILocalizationService localizationService
+@inject IWorkContext workContext
+
+@{
+    Layout = "_Root.Head";
+
+    //Joy: the theme script (vanilla JS, no dependencies) goes to the footer
+    var joyThemeName = await themeContext.GetWorkingThemeNameAsync();
+    NopHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Themes/{joyThemeName}/Content/js/joy.js");
+
+    //Joy: theme texts are installed by the optional companion plugin; the English default is used without it (no log entry)
+    var joyLanguageId = (await workContext.GetWorkingLanguageAsync()).Id;
+    var joyBackToTop = await localizationService.GetResourceAsync("Themes.Joy.BackToTop", joyLanguageId, false, "Back to top");
+}
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.BodyStartHtmlTagAfter })
+@{ await Html.RenderPartialAsync("_Notifications"); }
+@{ await Html.RenderPartialAsync("_JavaScriptDisabledWarning"); }
+<div class="master-wrapper-page">
+    @await Component.InvokeAsync(typeof(AdminHeaderLinksViewComponent))
+    @*Joy: the header holds the main menu in its main bar (desktop) - the same element is the drawer on phones*@
+    <div class="joy-header-wrap">
+        @{ await Html.RenderPartialAsync("_Header"); }
+        <div class="joy-drawer-backdrop" hidden></div>
+    </div>
+    <main class="master-wrapper-content" id="main">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ContentBefore })
+
+        @if (IsSectionDefined("Breadcrumb"))
+        {
+            @RenderSection("Breadcrumb")
+        }
+        <div class="master-column-wrapper">
+            @RenderBody()
+        </div>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ContentAfter })
+    </main>
+    @await Component.InvokeAsync(typeof(FooterViewComponent))
+</div>
+<button type="button" class="joy-totop" hidden>
+    <span class="joy-icon joy-icon--arrow-up" aria-hidden="true"></span>
+    <span class="joy-sr">@joyBackToTop</span>
+</button>
+@await Component.InvokeAsync(typeof(EuCookieLawViewComponent))
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.BodyEndHtmlTagBefore })

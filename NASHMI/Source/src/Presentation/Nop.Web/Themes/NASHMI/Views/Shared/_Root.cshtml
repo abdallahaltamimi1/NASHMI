@@ -1,0 +1,51 @@
+﻿@{
+    Layout = "_Root.Head";
+}
+@inject Microsoft.AspNetCore.Mvc.ViewComponents.IViewComponentSelector ViewComponentSelector
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.BodyStartHtmlTagAfter })
+@{ await Html.RenderPartialAsync("_Notifications"); }
+@{ await Html.RenderPartialAsync("_JavaScriptDisabledWarning"); }
+<div class="master-wrapper-page nashmi-storefront" data-password-show="@T("Common.Show")" data-password-hide="@T("Common.Hide")" data-loading-message="@T("Common.Wait")">
+    @await Component.InvokeAsync(typeof(AdminHeaderLinksViewComponent))
+    @{ await Html.RenderPartialAsync("_Header"); }
+    <div class="header-menu">
+        @await Html.PartialAsync("_NashmiNavigation")
+    </div>
+    <main class="master-wrapper-content" id="main" tabindex="-1">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ContentBefore })
+
+        @if (IsSectionDefined("Breadcrumb"))
+        {
+            @RenderSection("Breadcrumb") 
+        }
+        <div class="master-column-wrapper">
+            @RenderBody()
+            @if (Model is ShoppingCartModel or WishlistModel or CompareProductsModel or SearchModel or CustomerOrderListModel)
+            {
+                <template id="empty-catalog-link">
+                    <a class="button-1 browse-products" href="@Url.RouteUrl(Nop.Web.Infrastructure.NashmiCatalogRoutes.AllProducts)">@(await Html.ShouldUseRtlThemeAsync() ? "تصفح المنتجات" : "Browse products")</a>
+                </template>
+            }
+        </div>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ContentAfter })
+    </main>
+    @await Component.InvokeAsync(typeof(FooterViewComponent))
+</div>
+@await Component.InvokeAsync(typeof(EuCookieLawViewComponent))
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.BodyEndHtmlTagBefore })
+@if (ViewComponentSelector.SelectComponent("NashmiShoppingAssistant") != null)
+{
+    if (Model is CheckoutCompletedModel receipt)
+    {
+        @await Html.PartialAsync("~/Plugins/Widgets.NashmiAI/Views/_OrderCompanion.cshtml", receipt.OrderId)
+    }
+    else if (Model is OrderDetailsModel details && ViewContext.RouteData.Values["action"]?.ToString() == "Details")
+    {
+        @await Html.PartialAsync("~/Plugins/Widgets.NashmiAI/Views/_OrderCompanion.cshtml", details.Id)
+    }
+    else
+    {
+        @await Component.InvokeAsync("NashmiShoppingAssistant")
+    }
+}
+<script src="~/Themes/NASHMI/Content/js/storefront.js" asp-location="Footer"></script>

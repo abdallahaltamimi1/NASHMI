@@ -1,0 +1,11 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/y90nupkv","index":0,"layout":{"id":"ly/07y1cjyt","name":"Storefront"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":1440,"height":810}},
+"elements":[
+{"id":"sh/utg3698n","kind":"textbox","name":"Title","position":{"left":353,"top":6,"width":818,"height":104},"text":"More Than Football","style":{"fontSize":90.67,"typeface":"Arial Narrow","color":"#064D36","bold":true,"italic":true,"alignment":"left"}},
+{"id":"im/4fi1k7eh","kind":"image","position":{"left":52.11,"top":69,"width":246.77,"height":101.36},"alt":"NASHMI Arabic wordmark"},
+{"id":"sh/k3yl0zql","kind":"textbox","name":"About NASHMI","position":{"left":358,"top":109,"width":712,"height":71},"text":"NASHMI is an online store for Jordanian football fans, combining football, national identity, and technology.","style":{"fontSize":30.67,"typeface":"Arial Narrow","color":"#0B1712","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/7qp4be9c","kind":"textbox","name":"Football","position":{"left":358,"top":190,"width":146,"height":41},"text":"Football","style":{"fontSize":28,"typeface":"Arial Narrow","color":"#926619","bold":true,"italic":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/65g3298r","kind":"textbox","name":"National Identity","position":{"left":579,"top":190,"width":241,"height":41},"text":"National Identity","style":{"fontSize":28,"typeface":"Arial Narrow","color":"#926619","bold":true,"italic":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/ts7md4r2","kind":"textbox","name":"Innovation","position":{"left":887,"top":190,"width":194,"height":41},"text":"Innovation","style":{"fontSize":28,"typeface":"Arial Narrow","color":"#926619","bold":true,"italic":true,"alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"im/dkb2xcfy","kind":"image","position":{"left":1191,"top":7,"width":162.4,"height":232},"alt":"NASHMI shopping assistant juggling a football"},
+{"id":"im/6lgjadw3","kind":"image","position":{"left":0,"top":249,"width":1440,"height":561},"alt":"NASHMI storefront with its navigation and stadium campaign"}
+]}

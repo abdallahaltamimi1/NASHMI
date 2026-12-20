@@ -1,0 +1,59 @@
+@using Nop.Services.Localization
+@using Nop.Core
+@inject ILocalizationService localizationService
+@inject IStoreContext storeContext
+
+@{
+    Layout = "_ColumnsOne";
+
+    var homepageTitle = await localizationService.GetLocalizedAsync(await storeContext.GetCurrentStoreAsync(), s => s.HomepageTitle);
+
+    //title
+    if (!string.IsNullOrEmpty(homepageTitle))
+    {
+        NopHtml.AddTitleParts(homepageTitle);
+    }
+
+    var homepageDescription = await localizationService.GetLocalizedAsync(await storeContext.GetCurrentStoreAsync(), s => s.HomepageDescription);
+
+    //meta
+    if (!string.IsNullOrEmpty(homepageDescription))
+    {
+        NopHtml.AddMetaDescriptionParts(homepageDescription);
+    }
+
+    //page class
+    NopHtml.AppendPageCssClassParts("html-home-page");
+}
+<div class="page home-page approved-home"><div class="page-body">
+ @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageTop })
+ @await Html.PartialAsync("_CampaignHero")
+ <section class="approved-journey" aria-labelledby="journey-title">
+ <h2 class="approved-section-title" id="journey-title">@T("Nashmi.OurJourney")</h2>
+ <div class="journey-grid">@await Html.PartialAsync("_NashmiCollections")</div>
+ </section>
+ <section class="approved-categories" id="shop" aria-labelledby="shop-title">
+ @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeCategories })
+ <h2 class="approved-section-title" id="shop-title">@T("Nashmi.ShopByCategory")</h2>
+ <div class="approved-category-grid">@await Html.PartialAsync("_NashmiCategoryItems", "cards")</div>
+ </section>
+ @await Component.InvokeAsync(typeof(FilterLevelValueSearchViewComponent))
+ @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeProducts })
+ @{
+ var featured = await Component.InvokeAsync(typeof(HomepageProductsViewComponent));
+ using var featuredWriter = new System.IO.StringWriter();
+ featured.WriteTo(featuredWriter, HtmlEncoder.Default);
+ }
+ @if (string.IsNullOrWhiteSpace(featuredWriter.ToString())) { @await Html.PartialAsync("~/Themes/NASHMI/Views/Shared/Components/HomepageProducts/Default.cshtml", new List<ProductOverviewModel>()) } else { @featured }
+ @await Html.PartialAsync("_NashmiCatalogLinks")
+ @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeBestSellers })
+ @await Component.InvokeAsync(typeof(HomepageBestSellersViewComponent))
+ <section class="approved-benefits" aria-label="@T("Nashmi.StoreInformation")">
+ <a href="@await NopUrl.RouteTopicUrlAsync("shippinginfo")"><span class="n-icon n-icon-shipping" aria-hidden="true"></span><span><strong>@T("Nashmi.Benefit.Shipping")</strong><small>@T("Nashmi.Benefit.Shipping.Detail")</small></span></a>
+ <a href="@Url.RouteUrl(NopRouteNames.General.CONTACT_US)"><span class="n-icon n-icon-support" aria-hidden="true"></span><span><strong>@T("Nashmi.Assistance")</strong><small>@T("Nashmi.Benefit.Support.Detail")</small></span></a>
+ <a href="@await NopUrl.RouteTopicUrlAsync("shippinginfo")"><span class="n-icon n-icon-returns" aria-hidden="true"></span><span><strong>@T("Nashmi.Benefit.Returns")</strong><small>@T("Nashmi.Benefit.Returns.Detail")</small></span></a>
+ <a href="@Url.RouteUrl(NopRouteNames.General.CONTACT_US)"><span class="n-icon n-icon-quality" aria-hidden="true"></span><span><strong>@T("Nashmi.Benefit.Quality")</strong><small>@T("Nashmi.Benefit.Quality.Detail")</small></span></a>
+ </section>
+ @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBottom })
+</div></div>
+<script asp-location="Footer" src="~/Themes/NASHMI/Content/js/carousels.js" asp-append-version="true"></script>

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Language Name="العربية">
+  <LocaleResource Name="Nashmi.Error.NotFound.Description">
+    <Value>ربما انتقلت هذه الصفحة. عد إلى المتجر أو استخدم البحث للعثور على منتج.</Value>
+  </LocaleResource>
+</Language>

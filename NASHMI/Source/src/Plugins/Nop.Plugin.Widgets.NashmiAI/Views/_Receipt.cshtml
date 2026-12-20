@@ -1,0 +1,101 @@
+@model int
+@using Nop.Core.Domain.Orders
+@using Nop.Core.Domain.Payments
+@inject Nop.Core.IWorkContext Work
+@inject Nop.Core.IStoreContext Stores
+@inject Nop.Services.Orders.IOrderService Orders
+@inject Nop.Services.Catalog.IProductService Products
+@inject Nop.Services.Catalog.IProductAttributeParser Attributes
+@inject Nop.Services.Catalog.IProductTagService ProductTags
+@inject Nop.Services.Configuration.ISettingService Settings
+@inject Nop.Services.Common.IGenericAttributeService Flags
+@inject Nop.Core.Caching.ILocker Locker
+@{
+    const string key = "Nashmi.Companion.PaidCelebration";
+    var play = false;
+    var waiting = false;
+    var verified = false;
+    var fanName = "";
+    var kit = new List<object>();
+    try
+    {
+        var customer = await Work.GetCurrentCustomerAsync();
+        var store = await Stores.GetCurrentStoreAsync();
+        await Locker.PerformActionWithLockAsync($"{key}.{store.Id}.{Model}", TimeSpan.FromSeconds(15), async () =>
+        {
+            // Use only the order loaded by nopCommerce, never a browser payment flag.
+            var order = await Orders.GetOrderByIdAsync(Model);
+            if (order == null || order.Deleted || order.CustomerId != customer.Id || order.StoreId != store.Id ||
+                order.OrderStatus == OrderStatus.Cancelled) return;
+            var paypal = order.PaymentMethodSystemName == "Payments.PayPalCommerce";
+            waiting = paypal && order.PaymentStatus is PaymentStatus.Pending or PaymentStatus.Authorized;
+            if (order.OrderStatus is not (OrderStatus.Processing or OrderStatus.Complete) ||
+                order.PaymentStatus != PaymentStatus.Paid || !order.PaidDateUtc.HasValue ||
+                (paypal && (string.IsNullOrWhiteSpace(order.CaptureTransactionId) || order.CaptureTransactionResult != "COMPLETED")))
+                return;
+            verified = true;
+            if (await Flags.GetAttributeAsync<bool>(order, key, store.Id)) return;
+            await Flags.SaveAttributeAsync(order, key, true, store.Id);
+            play = true;
+        });
+        if (verified)
+        {
+            // Never use the account login, email, billing name or order identifiers on a card.
+            var first = customer.FirstName?.Trim().Split(' ')[0];
+            if (first is { Length: > 0 and <= 24 } && first.All(c => char.IsLetter(c) || c == '-' || c == '’'))
+                fanName = first;
+            var items = await Orders.GetOrderItemsAsync(Model);
+            var catalog = (await Products.GetProductsByIdsAsync(items.Select(i => i.ProductId).Distinct().ToArray()))
+                .ToDictionary(p => p.Id);
+            // Match the storefront's configured journey tags. Keep tag IDs off the card.
+            var collections = new Dictionary<int, string>();
+            try
+            {
+                var chapters = new Dictionary<int, string>();
+                foreach (var slug in new[] { "history", "glory", "future", "identity" })
+                {
+                    var id = await Settings.GetSettingByKeyAsync<int>($"nashmi.collection.{slug}.tagid");
+                    if (id > 0) chapters.TryAdd(id, slug == "identity" ? "forever" : slug);
+                }
+                foreach (var productId in catalog.Keys)
+                {
+                    var tags = await ProductTags.GetAllProductTagsByProductIdAsync(productId);
+                    foreach (var (id, chapter) in chapters)
+                    {
+                        if (!tags.Any(tag => tag.Id == id)) continue;
+                        collections[productId] = chapter;
+                        break;
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // A missing tag service must not interrupt the receipt or purchased outfit.
+            }
+            foreach (var item in items.OrderBy(i => i.Id))
+            {
+                if (!catalog.TryGetValue(item.ProductId, out var product)) continue;
+                var variant = string.IsNullOrEmpty(item.AttributesXml) ? null :
+                    await Attributes.FindProductAttributeCombinationAsync(product, item.AttributesXml);
+                collections.TryGetValue(item.ProductId, out var collection);
+                kit.Add(new { sku = product.Sku, variant = variant?.Sku, collection });
+            }
+        }
+    }
+    catch (Exception)
+    {
+        // Rendering the order confirmation takes precedence over cosmetic feedback.
+        // Optional wardrobe failures must not discard an already claimed celebration.
+        kit.Clear();
+        if (!play) verified = waiting = false;
+    }
+}
+@if (verified)
+{
+    <template data-companion-receipt="@(play ? "settled" : "collectible")"
+              data-fan-name="@fanName" data-fan-kit="@System.Text.Json.JsonSerializer.Serialize(kit)"></template>
+}
+else if (waiting)
+{
+    <template data-companion-receipt="waiting"></template>
+}

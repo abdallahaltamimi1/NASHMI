@@ -1,0 +1,63 @@
+﻿<header class="header">
+    <a class="skip" href="#main">@T("Header.SkipNavigation.Text")</a>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderBefore })
+    @*Joy row 1: peach top bar - announcement (zone joy_header_topbar, the companion plugin's top bar text), contact, selectors*@
+    <div class="joy-topbar">
+        <div class="joy-container joy-topbar__inner">
+            <div class="joy-topbar__msg">@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "joy_header_topbar" })</div>
+            <div class="joy-topbar__links">
+                <a href="@Url.RouteUrl(NopRouteNames.General.CONTACT_US)"><span class="joy-icon joy-icon--message" aria-hidden="true"></span>@T("ContactUs")</a>
+            </div>
+            <div class="header-selectors-wrapper">
+                @await Component.InvokeAsync(typeof(TaxTypeSelectorViewComponent))
+                @await Component.InvokeAsync(typeof(CurrencySelectorViewComponent))
+                @await Component.InvokeAsync(typeof(LanguageSelectorViewComponent))
+                @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderSelectors })
+            </div>
+        </div>
+    </div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderMiddle })
+    @*Joy row 2: logo, main menu pills, bubble buttons; the search row drops down below it.
+      It keeps the class header-upper: the flyout cart script of HeaderLinks binds to '.header-upper' for #topcartlink and #flyout-cart*@
+    <div class="header-upper header-lower joy-mainbar">
+        <div class="joy-container joy-mainbar__inner">
+            <button type="button" class="joy-menu-button" aria-controls="joy-drawer" aria-expanded="false">
+                <span class="joy-icon joy-icon--menu" aria-hidden="true"></span>
+                <span class="joy-sr">@T("Menu")</span>
+            </button>
+            <div class="header-logo">
+                @await Component.InvokeAsync(typeof(LogoViewComponent))
+            </div>
+            @*Joy: the menu pills on desktop are the off-canvas drawer on phones (one menu in the page)*@
+            <div class="joy-drawer" id="joy-drawer" aria-label="@T("Menu")">
+                <div class="joy-drawer__head">
+                    <span class="joy-drawer__title">@T("Menu")</span>
+                    <button type="button" class="joy-drawer__close">
+                        <span class="joy-icon joy-icon--close" aria-hidden="true"></span>
+                        <span class="joy-sr">@T("Common.Close")</span>
+                    </button>
+                </div>
+                <div class="header-menu">
+                    <div class="joy-container">
+                        @await Component.InvokeAsync(typeof(MainMenuViewComponent))
+                    </div>
+                </div>
+                <div class="joy-drawer__extra"></div>
+            </div>
+            <div class="header-links-wrapper">
+                <button type="button" class="joy-search-toggle" aria-controls="joy-searchrow" aria-expanded="false">
+                    <span class="joy-icon joy-icon--search" aria-hidden="true"></span>
+                    <span class="joy-sr">@T("Search")</span>
+                </button>
+                @await Component.InvokeAsync(typeof(HeaderLinksViewComponent))
+                @await Component.InvokeAsync(typeof(FlyoutShoppingCartViewComponent))
+            </div>
+            <div class="joy-searchrow" id="joy-searchrow">
+                <div role="search" class="search-box store-search-box">
+                    @await Component.InvokeAsync(typeof(SearchBoxViewComponent))
+                </div>
+            </div>
+        </div>
+    </div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderAfter })
+</header>

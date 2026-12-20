@@ -1,0 +1,687 @@
+[
+  {
+    "Sku": "NSH-JER-001",
+    "Image": "images/NSH-JER-001.webp",
+    "ImageSource": "kelme-white.png",
+    "Crop": null,
+    "ImageLimitation": "Supplied original reference; historic image resolution/background retained. No reverse/side image supplied."
+  },
+  {
+    "Sku": "NSH-JER-002",
+    "Image": "images/NSH-JER-002.webp",
+    "ImageSource": "kelme-black.png",
+    "Crop": null,
+    "ImageLimitation": "Supplied original reference; historic image resolution/background retained. No reverse/side image supplied."
+  },
+  {
+    "Sku": "NSH-JER-003",
+    "Image": "images/NSH-JER-003.webp",
+    "ImageSource": "kelme-red.png",
+    "Crop": null,
+    "ImageLimitation": "Supplied original reference; historic image resolution/background retained. No reverse/side image supplied."
+  },
+  {
+    "Sku": "NSH-JER-004",
+    "Image": "images/NSH-JER-004.webp",
+    "ImageSource": "المنتخب3.avif",
+    "Crop": null,
+    "ImageLimitation": "Supplied original reference; historic image resolution/background retained. No reverse/side image supplied."
+  },
+  {
+    "Sku": "NSH-JER-005",
+    "Image": "images/NSH-JER-005.webp",
+    "ImageSource": "المنتخب4.avif",
+    "Crop": null,
+    "ImageLimitation": "Supplied original reference; historic image resolution/background retained. No reverse/side image supplied."
+  },
+  {
+    "Sku": "NSH-JER-006",
+    "Image": "images/NSH-JER-006.webp",
+    "ImageSource": "المنتخب1.avif",
+    "Crop": null,
+    "ImageLimitation": "Supplied original reference; historic image resolution/background retained. No reverse/side image supplied."
+  },
+  {
+    "Sku": "NSH-JER-007",
+    "Image": "images/NSH-JER-007.webp",
+    "ImageSource": "المنتخب5.avif",
+    "Crop": null,
+    "ImageLimitation": "Supplied original reference; historic image resolution/background retained. No reverse/side image supplied."
+  },
+  {
+    "Sku": "NSH-JER-008",
+    "Image": "images/NSH-JER-008.webp",
+    "ImageSource": "jerseys-poster.png",
+    "Crop": [
+      638,
+      402,
+      912,
+      574
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-JER-009",
+    "Image": "images/NSH-JER-009.webp",
+    "ImageSource": "jerseys-poster.png",
+    "Crop": [
+      940,
+      402,
+      1208,
+      574
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-JER-010",
+    "Image": "images/NSH-JER-010.webp",
+    "ImageSource": "jerseys-poster.png",
+    "Crop": [
+      1238,
+      402,
+      1508,
+      574
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-JER-011",
+    "Image": "images/NSH-JER-011.webp",
+    "ImageSource": "jerseys-poster.png",
+    "Crop": [
+      25,
+      652,
+      308,
+      816
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-JER-012",
+    "Image": "images/NSH-JER-012.webp",
+    "ImageSource": "jerseys-poster.png",
+    "Crop": [
+      342,
+      652,
+      610,
+      816
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-JER-013",
+    "Image": "images/NSH-JER-013.webp",
+    "ImageSource": "jerseys-poster.png",
+    "Crop": [
+      638,
+      652,
+      912,
+      816
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-JER-014",
+    "Image": "images/NSH-JER-014.webp",
+    "ImageSource": "jerseys-poster.png",
+    "Crop": [
+      940,
+      652,
+      1208,
+      816
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-JER-015",
+    "Image": "images/NSH-JER-015.webp",
+    "ImageSource": "jerseys-poster.png",
+    "Crop": [
+      1238,
+      652,
+      1508,
+      816
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-SPW-001",
+    "Image": "images/NSH-SPW-001.webp",
+    "ImageSource": "sportswear-poster.png",
+    "Crop": [
+      25,
+      154,
+      308,
+      322
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-SPW-002",
+    "Image": "images/NSH-SPW-002.webp",
+    "ImageSource": "sportswear-poster.png",
+    "Crop": [
+      342,
+      154,
+      610,
+      322
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-SPW-003",
+    "Image": "images/NSH-SPW-003.webp",
+    "ImageSource": "sportswear-poster.png",
+    "Crop": [
+      638,
+      154,
+      912,
+      322
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-SPW-004",
+    "Image": "images/NSH-SPW-004.webp",
+    "ImageSource": "sportswear-poster.png",
+    "Crop": [
+      940,
+      154,
+      1208,
+      322
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-SPW-005",
+    "Image": "images/NSH-SPW-005.webp",
+    "ImageSource": "sportswear-poster.png",
+    "Crop": [
+      1238,
+      154,
+      1508,
+      322
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-SPW-006",
+    "Image": "images/NSH-SPW-006.webp",
+    "ImageSource": "sportswear-poster.png",
+    "Crop": [
+      25,
+      402,
+      308,
+      574
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-SPW-007",
+    "Image": "images/NSH-SPW-007.webp",
+    "ImageSource": "sportswear-poster.png",
+    "Crop": [
+      342,
+      402,
+      610,
+      574
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-SPW-008",
+    "Image": "images/NSH-SPW-008.webp",
+    "ImageSource": "sportswear-poster.png",
+    "Crop": [
+      638,
+      402,
+      912,
+      574
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-SPW-009",
+    "Image": "images/NSH-SPW-009.webp",
+    "ImageSource": "sportswear-poster.png",
+    "Crop": [
+      940,
+      402,
+      1208,
+      574
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-SPW-010",
+    "Image": "images/NSH-SPW-010.webp",
+    "ImageSource": "sportswear-poster.png",
+    "Crop": [
+      1238,
+      402,
+      1508,
+      574
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-SPW-011",
+    "Image": "images/NSH-SPW-011.webp",
+    "ImageSource": "sportswear-poster.png",
+    "Crop": [
+      25,
+      652,
+      308,
+      816
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-SPW-012",
+    "Image": "images/NSH-SPW-012.webp",
+    "ImageSource": "sportswear-poster.png",
+    "Crop": [
+      342,
+      652,
+      610,
+      816
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-SPW-013",
+    "Image": "images/NSH-SPW-013.webp",
+    "ImageSource": "sportswear-poster.png",
+    "Crop": [
+      638,
+      652,
+      912,
+      816
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-SPW-014",
+    "Image": "images/NSH-SPW-014.webp",
+    "ImageSource": "sportswear-poster.png",
+    "Crop": [
+      940,
+      652,
+      1208,
+      816
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-SPW-015",
+    "Image": "images/NSH-SPW-015.webp",
+    "ImageSource": "sportswear-poster.png",
+    "Crop": [
+      1238,
+      652,
+      1508,
+      816
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-FTW-001",
+    "Image": "images/NSH-FTW-001.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      31,
+      571,
+      164,
+      626
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-FTW-002",
+    "Image": "images/NSH-FTW-002.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      181,
+      571,
+      306,
+      626
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-FTW-003",
+    "Image": "images/NSH-FTW-003.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      325,
+      571,
+      449,
+      626
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-FTW-004",
+    "Image": "images/NSH-FTW-004.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      470,
+      571,
+      596,
+      626
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-FTW-005",
+    "Image": "images/NSH-FTW-005.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      615,
+      571,
+      740,
+      626
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-FTW-006",
+    "Image": "images/NSH-FTW-006.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      31,
+      683,
+      164,
+      736
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-FTW-007",
+    "Image": "images/NSH-FTW-007.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      181,
+      683,
+      306,
+      736
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-FTW-008",
+    "Image": "images/NSH-FTW-008.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      325,
+      683,
+      449,
+      736
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-FTW-009",
+    "Image": "images/NSH-FTW-009.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      470,
+      683,
+      596,
+      736
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-FTW-010",
+    "Image": "images/NSH-FTW-010.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      615,
+      683,
+      740,
+      736
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-FTW-011",
+    "Image": "images/NSH-FTW-011.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      31,
+      794,
+      164,
+      845
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-FTW-012",
+    "Image": "images/NSH-FTW-012.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      181,
+      794,
+      306,
+      845
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-FTW-013",
+    "Image": "images/NSH-FTW-013.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      325,
+      794,
+      449,
+      845
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-FTW-014",
+    "Image": "images/NSH-FTW-014.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      470,
+      794,
+      596,
+      845
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-FTW-015",
+    "Image": "images/NSH-FTW-015.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      615,
+      794,
+      740,
+      845
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-ACC-001",
+    "Image": "images/NSH-ACC-001.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      799,
+      571,
+      928,
+      626
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-ACC-002",
+    "Image": "images/NSH-ACC-002.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      948,
+      571,
+      1072,
+      626
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-ACC-003",
+    "Image": "images/NSH-ACC-003.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      1094,
+      571,
+      1217,
+      626
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-ACC-004",
+    "Image": "images/NSH-ACC-004.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      1238,
+      571,
+      1361,
+      626
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-ACC-005",
+    "Image": "images/NSH-ACC-005.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      1382,
+      571,
+      1505,
+      626
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-ACC-006",
+    "Image": "images/NSH-ACC-006.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      799,
+      683,
+      928,
+      736
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-ACC-007",
+    "Image": "images/NSH-ACC-007.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      948,
+      683,
+      1072,
+      736
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-ACC-008",
+    "Image": "images/NSH-ACC-008.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      1094,
+      683,
+      1217,
+      736
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-ACC-009",
+    "Image": "images/NSH-ACC-009.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      1238,
+      683,
+      1361,
+      736
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-ACC-010",
+    "Image": "images/NSH-ACC-010.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      1382,
+      683,
+      1505,
+      736
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-ACC-011",
+    "Image": "images/NSH-ACC-011.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      799,
+      794,
+      928,
+      845
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-ACC-012",
+    "Image": "images/NSH-ACC-012.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      948,
+      794,
+      1072,
+      845
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-ACC-013",
+    "Image": "images/NSH-ACC-013.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      1094,
+      794,
+      1217,
+      845
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-ACC-014",
+    "Image": "images/NSH-ACC-014.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      1238,
+      794,
+      1361,
+      845
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  },
+  {
+    "Sku": "NSH-ACC-015",
+    "Image": "images/NSH-ACC-015.webp",
+    "ImageSource": "complete-catalog.png",
+    "Crop": [
+      1382,
+      794,
+      1505,
+      845
+    ],
+    "ImageLimitation": "Temporary poster extraction. Limited native resolution; product lower portion may be absent in source. No invented sides/back. Replace with full high-resolution individual artwork."
+  }
+]

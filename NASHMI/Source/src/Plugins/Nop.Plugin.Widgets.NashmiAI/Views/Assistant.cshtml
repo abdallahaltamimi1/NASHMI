@@ -1,0 +1,60 @@
+@model bool
+@using Nop.Core.Http
+@inject Microsoft.AspNetCore.Mvc.ViewFeatures.IFileVersionProvider playerVersions
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    var language = Model ? "ar" : "en";
+    var direction = Model ? "rtl" : "ltr";
+    var title = Model ? "رفيق النشمي" : "NASHMI AI";
+}
+<link rel="stylesheet" href="~/Plugins/Widgets.NashmiAI/Content/assistant.css" asp-append-version="true" />
+<script src="~/Plugins/Widgets.NashmiAI/Content/assistant.js" asp-append-version="true" defer></script>
+
+<div class="nashmi-assistant" data-nashmi-assistant lang="@language" dir="@direction"
+     data-wardrobe="@Url.Content("~/Plugins/Widgets.NashmiAI/Content/outfit/")"
+     data-fan-script="@playerVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~/Plugins/Widgets.NashmiAI/Content/fan-card.js"))"
+     data-brand="@Url.Content("~/Themes/NASHMI/Content/images/nashamafanmark.svg")"
+     data-stadium="@Url.Content("~/Themes/NASHMI/Content/images/campaign/match-night-1100.webp")"
+     data-victory="@playerVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~/Plugins/Widgets.NashmiAI/Content/victory.webp"))"
+     data-query-url="@Url.Action("Query", "Assistant")"
+     data-cart-url="@Url.RouteUrl(NopRouteNames.General.CART)"
+     data-offers-url="@Url.RouteUrl("NashmiOffers")">
+    <button type="button" class="nashmi-assistant__launcher" data-launch aria-label="@title" aria-expanded="false" aria-controls="nashmi-assistant-panel">
+        <img src="~/Plugins/Widgets.NashmiAI/Content/player.webp" asp-append-version="true" alt="" width="168" height="240" />
+        <canvas width="222" height="252" hidden aria-hidden="true"
+                data-poses="@playerVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~/Plugins/Widgets.NashmiAI/Content/player-poses.webp"))"></canvas>
+        <span class="nashmi-assistant__sr" data-launch-label>@title</span>
+    </button>
+    <button type="button" class="nashmi-assistant__skill" data-skill aria-label="@(Model ? "استعرض مهارة بالكرة" : "Show a football trick")">⚽</button>
+    <div class="nashmi-assistant__greeting" data-greeting role="status" hidden></div>
+    <section id="nashmi-assistant-panel" class="nashmi-assistant__panel" role="dialog" aria-labelledby="nashmi-assistant-title" hidden>
+        <header class="nashmi-assistant__header">
+            <img src="~/Themes/NASHMI/Content/images/nashamafanmark.svg" alt="" width="792" height="325" />
+            <div>
+                <h2 id="nashmi-assistant-title" data-title>@title</h2>
+                <p data-subtitle>@(Model ? "مساعدك للتسوّق" : "Shopping assistant")</p>
+            </div>
+            <button type="button" data-close class="nashmi-assistant__icon-button" aria-label="@(Model ? "إغلاق المساعد" : "Close assistant")">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+        </header>
+        <div class="nashmi-assistant__scroll" data-scroll>
+            <div class="nashmi-assistant__intro" data-intro>
+                <h3 data-welcome>@(Model ? "شو بتدوّر عليه؟" : "What are you looking for?")</h3>
+                <p data-instructions>@(Model ? "احكيلي شو بدك، وبساعدك تلاقي المقاس والسعر المناسبين." : "Tell me what you’re looking for. I’ll check prices and sizes in the store.")</p>
+                <div class="nashmi-assistant__prompts" data-prompts></div>
+            </div>
+            <div class="nashmi-assistant__messages" data-messages></div>
+            <p class="nashmi-assistant__status" data-status role="status" aria-live="polite"></p>
+        </div>
+        <form class="nashmi-assistant__form" data-form>
+            @Html.AntiForgeryToken()
+            <label for="nashmi-assistant-query" class="nashmi-assistant__sr" data-input-label>@(Model ? "اسأل رفيق النشمي" : "Ask NASHMI AI")</label>
+            <input id="nashmi-assistant-query" name="query" type="text" dir="auto" maxlength="240" autocomplete="off" required
+                   placeholder="@(Model ? "مثلاً قميص أحمر مقاس XXL" : "Try red jerseys in XXL")" />
+            <button class="nashmi-assistant__send" type="submit" data-send aria-label="@(Model ? "إرسال" : "Send message")">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20V5m-6 6 6-6 6 6"/></svg>
+            </button>
+        </form>
+    </section>
+</div>

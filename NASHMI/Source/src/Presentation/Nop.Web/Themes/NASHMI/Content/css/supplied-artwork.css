@@ -1,0 +1,26 @@
+/* The supplied artwork sheet is used byte-for-byte, including its existing alpha.
+   Viewports separate its intended assets; no new artwork is taken from the old homepage mockup. */
+.supplied-art,.journey-card .journey-surface.supplied-art{display:block;background-image:url('../images/approved-artwork-sheet.png');background-repeat:no-repeat;background-size:calc(1774 / var(--asset-w) * 100%) calc(887 / var(--asset-h) * 100%);background-position:calc(var(--asset-x) / (1774 - var(--asset-w)) * 100%) calc(var(--asset-y) / (887 - var(--asset-h)) * 100%);aspect-ratio:var(--asset-w) / var(--asset-h)}
+.supplied-logo{--asset-x:36;--asset-y:0;--asset-w:686;--asset-h:326;clip-path:none;position:relative;width:100%;height:auto;flex-shrink:0}
+.approved-header .approved-logo{line-height:0}.approved-header .approved-logo .supplied-logo{width:100%;height:auto}
+.supplied-hero-scene{--asset-x:0;--asset-y:370;--asset-w:1774;--asset-h:298;position:absolute;left:0;bottom:0;width:100%;height:auto;z-index:-2;pointer-events:none;background-position:0 62.818336%}
+/* The panorama retains its native aspect ratio: the CSS atmosphere fills the sky above. */
+.approved-hero{min-height:420px}.hero-content{min-height:420px;padding-block:26px;gap:18px}.hero-content h1{font-size:clamp(24px,2.25vw,34px);line-height:1.45}.hero-supplied-logo{width:225px;max-width:82%}
+.approved-hero>.approved-flag{display:none}
+.hero-atmosphere{background:radial-gradient(ellipse at 14% 10%,#aec6ce35,transparent 38%),radial-gradient(ellipse at 92% 10%,#e9d8a92b,transparent 35%),#07131d}
+.supplied-journey-history{--asset-x:1337;--asset-y:676;--asset-w:436;--asset-h:210}
+.supplied-journey-glory{--asset-x:448;--asset-y:676;--asset-w:434;--asset-h:210}
+.supplied-journey-future{--asset-x:893;--asset-y:676;--asset-w:433;--asset-h:210}
+.supplied-journey-identity{--asset-x:0;--asset-y:676;--asset-w:437;--asset-h:210}
+.journey-card{min-height:250px;background:#101613}.journey-card .journey-surface.supplied-art,.journey-card .journey-surface.supplied-art{position:absolute;inset:auto 0 0;height:auto;width:100%;z-index:-2;opacity:1}
+.journey-history .journey-surface,.journey-glory .journey-surface,.journey-future .journey-surface,.journey-identity .journey-surface{background-color:transparent}
+.journey-card:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#030a0deb 0,#030a0d9c 42%,#030a0d20 100%)}
+.journey-copy{padding-bottom:62px;text-shadow:0 1px 4px #0009}.journey-copy p{color:#fff;line-height:1.75}.journey-year{color:#f6df9f}.journey-arrow{background:#090e11b8}
+.footer-approved-logo .supplied-logo{width:100%;height:auto}.footer .approved-footer-identity>p:not(.independent-note){color:#e8cf8e;margin-top:9px}
+@media(min-width:1600px){.approved-hero,.hero-content{min-height:460px}}
+@media(max-width:1150px){.hero-supplied-logo{width:190px}.hero-content{padding-block:30px;gap:17px}.hero-content h1{font-size:27px}}
+@media(max-width:850px){.approved-hero,.hero-content{min-height:390px}.hero-content{width:39%;gap:16px;padding-inline-end:22px}.hero-supplied-logo{width:170px}.hero-content h1{font-size:24px}.journey-card{min-height:250px}}
+@media(max-width:560px){.approved-hero{min-height:615px}.hero-content{width:100%;min-height:290px;padding:20px 32px 26px;gap:16px}.hero-supplied-logo{width:185px;max-width:65%}.hero-content h1{font-size:25px;max-width:330px}.hero-original-jerseys{bottom:55px;height:265px}.hero-original-jerseys .jersey-original{height:255px}.supplied-hero-scene{width:150%;left:-25%;bottom:0}.journey-card{min-height:258px}.journey-copy{padding-top:23px}.journey-copy p{font-size:12px}}
+@media(max-width:370px){.hero-content{padding-inline:24px}.hero-content h1{font-size:23px}.hero-original-jerseys .jersey-original{height:230px}}
+
+@media(max-width:560px){.approved-hero>.approved-flag{display:block;width:42px;height:21px;left:12px;top:12px}}

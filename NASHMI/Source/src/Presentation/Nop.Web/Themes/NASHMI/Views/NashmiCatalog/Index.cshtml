@@ -1,0 +1,76 @@
+@using Nop.Core.Domain.Catalog
+@using Nop.Web.Infrastructure
+@model NashmiCatalogModel
+@{
+    Layout = "_ColumnsOne";
+    var rtl = await Html.ShouldUseRtlThemeAsync();
+    string Label(string english, string arabic) => rtl ? arabic : english;
+    var title = Label("All Products", "جميع المنتجات");
+    var filter = Model.Filter;
+    var filterData = new ViewDataDictionary(ViewData) { ["NashmiCatalogCoupons"] = Model.Coupons };
+    var priceFormat = CultureInfo.InvariantCulture;
+    NopHtml.AddTitleParts(title);
+    NopHtml.AppendPageCssClassParts("html-nashmi-catalog-page");
+    NopHtml.AddCssFileParts("~/Themes/NASHMI/Content/css/all-products.css");
+}
+<div class="page nashmi-catalog-page">
+    <div class="page-title"><h1>@title</h1></div>
+    <div class="page-body">
+        <form asp-route="@NashmiCatalogRoutes.AllProducts" method="get" class="nashmi-catalog-filters" aria-label="@Label("Product filters", "تصفية المنتجات")">
+            <label>
+                <span>@Label("Product name", "اسم المنتج")</span>
+                <input type="search" name="q" value="@filter.Q" maxlength="100" />
+            </label>
+            <label>
+                <span>@Label("Color", "اللون")</span>
+                <select name="color">
+                    <option value="">@Label("All colors", "جميع الألوان")</option>
+                    @foreach (var color in Model.Colors)
+                    {
+                        <option value="@color.Value" selected="@(string.Equals(color.Value, filter.Color, StringComparison.OrdinalIgnoreCase))">@color.Text</option>
+                    }
+                </select>
+            </label>
+            <label>
+                <span>@Label("Minimum price", "أقل سعر") (@Model.CurrencyCode)</span>
+                <input type="number" name="minPrice" min="0" max="1000000" step="any" value="@filter.MinPrice?.ToString(priceFormat)" />
+            </label>
+            <label>
+                <span>@Label("Maximum price", "أعلى سعر") (@Model.CurrencyCode)</span>
+                <input type="number" name="maxPrice" min="0" max="1000000" step="any" value="@filter.MaxPrice?.ToString(priceFormat)" />
+            </label>
+            <label>
+                <span>@Label("Sort by", "الترتيب حسب")</span>
+                <select name="sort">
+                    <option value="Position" selected="@(filter.Sort == ProductSortingEnum.Position)">@Label("Catalog order", "ترتيب الكتالوج")</option>
+                    <option value="PriceAsc" selected="@(filter.Sort == ProductSortingEnum.PriceAsc)">@Label("Price: low to high", "السعر من الأقل إلى الأعلى")</option>
+                    <option value="PriceDesc" selected="@(filter.Sort == ProductSortingEnum.PriceDesc)">@Label("Price: high to low", "السعر من الأعلى إلى الأقل")</option>
+                </select>
+            </label>
+            <div class="nashmi-catalog-filter-actions">
+                <label><input type="checkbox" name="inStock" value="true" checked="@filter.InStock" /> @Label("In stock only", "المتوفر في المخزون فقط")</label>
+                <label><input type="checkbox" name="discounted" value="true" checked="@filter.Discounted" /> @Label("Discounted products only", "المنتجات المخفّضة فقط")</label>
+                <button type="submit" class="button-1">@Label("Apply filters", "تطبيق التصفية")</button>
+                <a asp-route="@NashmiCatalogRoutes.AllProducts">@Label("Clear filters", "إزالة التصفية")</a>
+            </div>
+        </form>
+
+        @if (Model.InvalidFilters)
+        {
+            <p class="message-error" role="alert">@Label("Check the filters. The minimum price must be at most the maximum price.", "تحقق من خيارات التصفية. يجب ألا يتجاوز الحد الأدنى للسعر الحد الأعلى.")</p>
+        }
+        else if (Model.Results.TotalItems == 0)
+        {
+            <p class="no-result" role="status">@Label("No products match these filters.", "لا توجد منتجات مطابقة لهذه التصفية.")</p>
+        }
+        else
+        {
+            <p class="nashmi-catalog-count" role="status">@string.Format(Label("Showing {0}–{1} of {2} products", "عرض {0}–{1} من أصل {2} منتجًا"), Model.Results.FirstItem, Model.Results.LastItem, Model.Results.TotalItems)</p>
+            @if (filter.Discounted)
+            {
+                <p class="nashmi-catalog-discount-note">@Label("Results include marked-down prices and public offers on specific products. Enter a displayed code in the cart to check eligibility and see the discount.", "تشمل النتائج الأسعار المخفّضة والعروض المعلنة على منتجات محددة. أدخل الرمز في السلة للتحقق من الأهلية ومعرفة الخصم.")</p>
+            }
+            @await Html.PartialAsync("~/Views/Catalog/_ProductsInGridOrLines.cshtml", Model.Results, filterData)
+        }
+    </div>
+</div>

@@ -1,0 +1,23 @@
+@using Nop.Services.Configuration
+@using Nop.Services.Catalog
+@inject ISettingService settings
+@inject IProductTagService productTags
+@{
+ var chapters = new[] { ("history", "2026", "Nashmi.Collection.History"), ("glory", "2027", "Nashmi.Collection.Glory"), ("future", "2030", "Nashmi.Collection.Future"), ("identity", "∞", "Nashmi.Forever") };
+}
+@foreach (var chapter in chapters)
+{
+ var tagId = await settings.GetSettingByKeyAsync<int>($"nashmi.collection.{chapter.Item1}.tagid");
+ var tag = tagId > 0 ? await productTags.GetProductTagByIdAsync(tagId) : null;
+ var link = tag != null ? await NopUrl.RouteGenericUrlAsync(tag) : Url.RouteUrl(NopRouteNames.General.SEARCH, new { q = chapter.Item2 == "∞" ? "Forever" : chapter.Item2 });
+ <a class="journey-card journey-@chapter.Item1" href="@link">
+    <img class="journey-image" src="~/Themes/NASHMI/Content/images/journey/@(chapter.Item1).webp"
+         width="1672" height="941" loading="lazy" decoding="async" alt="" />
+    <div class="journey-copy">
+        <span class="journey-year">@(chapter.Item1 == "identity" ? T("Nashmi.Forever.Short").Text : chapter.Item2)</span>
+        <h3>@(chapter.Item1 == "identity" ? (await Html.ShouldUseRtlThemeAsync() ? "أنا نشمي" : "I Am Nashmi") : T(chapter.Item3).Text)</h3>
+        <p>@T(chapter.Item3 + ".Story")</p>
+    </div>
+    <span class="journey-arrow direction-arrow" aria-hidden="true">→</span>
+ </a>
+}

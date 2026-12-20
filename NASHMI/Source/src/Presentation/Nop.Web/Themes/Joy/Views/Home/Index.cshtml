@@ -1,0 +1,74 @@
+@using Nop.Services.Localization
+@using Nop.Core
+@inject ILocalizationService localizationService
+@inject IStoreContext storeContext
+@inject IWorkContext workContext
+
+@{
+    Layout = "_ColumnsOne";
+
+    var homepageTitle = await localizationService.GetLocalizedAsync(await storeContext.GetCurrentStoreAsync(), s => s.HomepageTitle);
+
+    //title
+    if (!string.IsNullOrEmpty(homepageTitle))
+    {
+        NopHtml.AddTitleParts(homepageTitle);
+    }
+
+    var homepageDescription = await localizationService.GetLocalizedAsync(await storeContext.GetCurrentStoreAsync(), s => s.HomepageDescription);
+
+    //meta
+    if (!string.IsNullOrEmpty(homepageDescription))
+    {
+        NopHtml.AddMetaDescriptionParts(homepageDescription);
+    }
+
+    //page class
+    NopHtml.AppendPageCssClassParts("html-home-page");
+
+    //Joy: section headings (theme resources with an English default; the companion plugin installs them for translation)
+    var joyLanguageId = (await workContext.GetWorkingLanguageAsync()).Id;
+    var joyShopByCategory = await localizationService.GetResourceAsync("Themes.Joy.Home.ShopByCategory", joyLanguageId, false, "Shop by category");
+    var joyBrands = await localizationService.GetResourceAsync("Themes.Joy.Home.Brands", joyLanguageId, false, "Brands kids love");
+}
+<div class="page home-page">
+    <div class="page-body">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageTop })
+        @*Joy: slider zone (FoxNetSoft SliderManager or any slider widget)*@
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "joy_home_hero" })
+        @*Joy: hero - the "HomepageText" topic on a sky panel with an oval picture window (the theme's illustration, or the
+          picture set in the companion plugin); hidden by CSS when the topic is empty or unpublished*@
+        <section class="joy-hero">
+            <div class="joy-hero__text">
+                @await Component.InvokeAsync(typeof(TopicBlockViewComponent), new { systemName = "HomepageText" })
+            </div>
+            <div class="joy-hero__art" aria-hidden="true"><span class="joy-hero__window"></span></div>
+        </section>
+        @*Joy: feature ticker (companion plugin FoxNetSoft.ThemeJoy)*@
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "joy_home_usp" })
+        @*Joy: shop by age (companion plugin)*@
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "joy_home_age" })
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeCategories })
+        @*Joy: colourful collections - the home page categories on pastel tiles (hidden by CSS when there are none)*@
+        <section class="joy-collections">
+            <h2 class="joy-section-title">@joyShopByCategory</h2>
+            @await Component.InvokeAsync(typeof(HomepageCategoriesViewComponent))
+        </section>
+        @await Component.InvokeAsync(typeof(FilterLevelValueSearchViewComponent))
+        @*Joy: gift guides (companion plugin)*@
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "joy_home_gifts" })
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeProducts })
+        @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
+        @*Joy: promo cards (companion plugin)*@
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "joy_home_promo" })
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeBestSellers })
+        @await Component.InvokeAsync(typeof(HomepageBestSellersViewComponent))
+        @*Joy: brands kids love - nop's manufacturer navigation shown as pills (Catalog settings > "Number of manufacturers to
+          display" sets how many; hidden by CSS when empty, or by the companion plugin)*@
+        <section class="joy-brands">
+            <h2 class="title">@joyBrands</h2>
+            @await Component.InvokeAsync(typeof(ManufacturerNavigationViewComponent), new { currentManufacturerId = 0 })
+        </section>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBottom })
+    </div>
+</div>

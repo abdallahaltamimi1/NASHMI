@@ -1,0 +1,31 @@
+@using Nop.Plugin.Widgets.NashmiAI
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model NashmiAiSettings
+
+@{
+    Layout = "_ConfigurePlugin";
+}
+
+<form action="@Url.Action("Configure", "NashmiAi", new { area = "Admin" })" method="post">
+    @Html.AntiForgeryToken()
+    <section class="content">
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-body">
+                    <h2>NASHMI AI</h2>
+                    <p>The assistant reads the store catalog and uses models installed on this computer.</p>
+                    <div class="form-check mb-3">
+                        <input asp-for="Enabled" class="form-check-input" />
+                        <label asp-for="Enabled" class="form-check-label">Enable the assistant backend</label>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Model">Local Ollama model</label>
+                        <input asp-for="Model" class="form-control" maxlength="80" dir="ltr" />
+                        <span asp-validation-for="Model" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</form>

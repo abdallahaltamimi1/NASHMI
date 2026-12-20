@@ -1,0 +1,19 @@
+@model ProductReviewOverviewModel
+@{
+    var canReview = Model.CanAddNewReview && Model.CanCurrentCustomerLeaveReview;
+}
+@if (Model.AllowCustomerReviews && (Model.TotalReviews > 0 || canReview))
+{
+    <div class="product-reviews-overview">
+        @if (Model.TotalReviews > 0)
+        {
+            var ratingPercent = ((Model.RatingSum * 100) / Model.TotalReviews) / 5;
+            <div class="product-review-box"><div class="rating"><div style="width: @(ratingPercent)%"></div></div></div>
+            <div class="product-review-links"><a href="#productreviews">@Model.TotalReviews @T("Reviews.Overview.Reviews")</a></div>
+        }
+        @if (canReview)
+        {
+            <div class="product-review-links add-review"><a href="#addreview">@T(Model.TotalReviews == 0 ? "Reviews.Overview.First" : "Reviews.Overview.AddNew")</a></div>
+        }
+    </div>
+}

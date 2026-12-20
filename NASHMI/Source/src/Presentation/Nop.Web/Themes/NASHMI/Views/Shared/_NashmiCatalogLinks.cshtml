@@ -1,0 +1,33 @@
+@using Nop.Services.Catalog
+@using Nop.Services.Configuration
+@using Nop.Services.Localization
+@using Nop.Web.Factories
+@using Nop.Core
+@inject IProductTagService productTags
+@inject IProductService products
+@inject IProductModelFactory productModels
+@inject IStoreContext stores
+@inject ISettingService settings
+@inject ILocalizationService localization
+@{
+    var gold = await productTags.GetProductTagByIdAsync(await settings.GetSettingByKeyAsync<int>("nashmi.collection.gold.tagid"));
+    var store = await stores.GetCurrentStoreAsync();
+    var recent = (await products.GetProductsMarkedAsNewAsync(store.Id))
+        .Where(p => products.ProductIsAvailable(p)).ToList();
+}
+@if (recent.Count > 0)
+{
+    var models = (await productModels.PrepareProductOverviewModelsAsync(recent)).ToList();
+    @await Html.PartialAsync("_ProductCarousel", ("new", T("Products.NewProducts").Text, models, ""))
+}
+@if (gold != null)
+{
+    var goldProducts = await products.SearchProductsAsync(storeId: store.Id, productTagId: gold.Id, visibleIndividuallyOnly: true);
+    if (goldProducts.Count > 0)
+    {
+        var title = await localization.GetLocalizedAsync(gold, t => t.Name);
+        var models = (await productModels.PrepareProductOverviewModelsAsync(goldProducts)).ToList();
+        var url = await NopUrl.RouteGenericUrlAsync(gold);
+        @await Html.PartialAsync("_ProductCarousel", ("gold", title, models, url))
+    }
+}

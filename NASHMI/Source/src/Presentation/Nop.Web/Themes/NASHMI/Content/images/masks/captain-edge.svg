@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 899">
+  <defs>
+    <filter id="edge"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path fill="white" filter="url(#edge)" d="M90 0H495V400L535 461C570 475 581 508 587 575L598 766V899H4V736Q7 585 74 526L90 440Z"/>
+</svg>

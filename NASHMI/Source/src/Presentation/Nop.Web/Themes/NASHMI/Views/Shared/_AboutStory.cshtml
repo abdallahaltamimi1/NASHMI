@@ -1,0 +1,133 @@
+@model TopicModel
+@using Nop.Services.Catalog
+@using Nop.Services.Configuration
+@using Nop.Web.Infrastructure
+@inject IProductTagService tags
+@inject ISettingService settings
+@{
+    NopHtml.AppendPageCssClassParts("html-about-story");
+    NopHtml.AddCssFileParts("~/Themes/NASHMI/Content/css/about-story.css");
+    var rtl = await Html.ShouldUseRtlThemeAsync();
+    string Say(string en, string ar) => rtl ? ar : en;
+    var chapters = new[] {
+        (Key: "history", Year: "2026", Title: Say("The night we qualified", "ليلة التأهّل"),
+            Text: Say("One final whistle, then car horns and flags in the streets. Jordan had qualified for the World Cup for the first time. Our 2026 collection is for everyone who remembers where they were.", "صافرة النهاية، ثم أبواق السيارات والأعلام في الشوارع. تأهّل الأردن لكأس العالم للمرة الأولى. مجموعة 2026 لكل من يتذكّر أين كان لحظة الفرح.")),
+        (Key: "glory", Year: "2027", Title: Say("Eyes on Asia", "عيوننا على آسيا"),
+            Text: Say("Ask a Jordanian supporter what comes next. The answer might be a whole stadium singing for an Asian title. We put that hope into the gold details of our 2027 collection.", "اسأل مشجّعاً أردنياً عن الحلم القادم. قد يجيبك مدرّج كامل يهتف من أجل لقب آسيا. حملنا هذا الأمل في التفاصيل الذهبية لمجموعة 2027.")),
+        (Key: "future", Year: "2030", Title: Say("The next number ten", "صاحب الرقم عشرة القادم"),
+            Text: Say("Somewhere in Jordan, two schoolbags mark a goal. A kid steps up for a penalty and imagines the world watching. Our 2030 collection belongs to that dream.", "في حارة أردنية، حقيبتان مدرسيتان تصنعان مرمى. طفل يستعد لركلة جزاء ويتخيّل أن العالم كلّه يشاهده. لهذا الحلم صمّمنا مجموعة 2030.")),
+        (Key: "identity", Year: Say("Forever", "للأبد"), Title: Say("Home, wherever we play", "وين ما نلعب، الدار معنا"),
+            Text: Say("A seven-pointed star on a sleeve. A familiar word in Arabic across a chest. Far from home, small details can turn a stranger into someone you watch the match with.", "نجمة سباعية على الكمّ وكلمة «نشمي» على الصدر. بعيداً عن الدار، قد تجمعك هذه التفاصيل بشخص لم تعرفه من قبل لتشاهدا المباراة معاً."))
+    };
+    var links = new Dictionary<string,string>();
+    foreach (var chapter in chapters)
+    {
+        var id = await settings.GetSettingByKeyAsync<int>($"nashmi.collection.{chapter.Key}.tagid");
+        var tag = id > 0 ? await tags.GetProductTagByIdAsync(id) : null;
+        links[chapter.Key] = tag != null ? await NopUrl.RouteGenericUrlAsync(tag) : Url.RouteUrl(NashmiCatalogRoutes.AllProducts);
+    }
+}
+
+<article class="ns-story" data-about-story>
+    <header class="ns-hero">
+        <img class="ns-scene" src="~/Themes/NASHMI/Content/images/journey/history.webp" alt="" fetchpriority="high" />
+        <div class="ns-frame">
+            <div class="ns-hero-copy">
+                <p class="ns-kicker">@Say("NASHMI   /   Independent Jordanian fanwear", "نشمي   /   أزياء أردنية مستقلة للمشجّعين")</p>
+                <h1><span>@Say("More Than", "أكثر من")</span> <span>@Say("Football.", "كرة قدم.")</span> <em>@Say("It's Who We Are.", "هذه هويّتنا.")</em></h1>
+                <p>@Say("In Jordan, a match spills out of the stadium. You hear it through open windows, in cafés and from the next rooftop. That’s where NASHMI began.", "في الأردن، صوت المباراة يتجاوز المدرّجات. تسمعه من الشبابيك المفتوحة، من المقاهي ومن سطح الجيران. من هناك بدأت حكاية نشمي.")</p>
+                <a class="ns-action" href="#our-journey">@Say("Follow our story", "اكتشف حكايتنا") <span aria-hidden="true">↓</span></a>
+            </div>
+        </div>
+    </header>
+    <section id="our-journey" class="ns-frame ns-journey" aria-labelledby="story-journey-title">
+        <div class="ns-heading">
+            <h2 id="story-journey-title">@Say("Our journey", "رحلتنا")</h2>
+            <div class="ns-years" aria-labelledby="story-journey-title" hidden>
+                @foreach (var chapter in chapters)
+                {
+                    <button type="button" id="year-@chapter.Key" aria-controls="chapter-@chapter.Key">@chapter.Year</button>
+                }
+            </div>
+        </div>
+        @foreach (var chapter in chapters)
+        {
+            <section class="ns-chapter" id="chapter-@chapter.Key">
+                <img src="~/Themes/NASHMI/Content/images/@(chapter.Key == "history" ? "campaign/stadium-1754" : "journey/" + chapter.Key).webp" alt="" width="1672" height="941" loading="lazy" />
+                <div>
+                    <span class="ns-kicker">@chapter.Year</span>
+                    <h3>@chapter.Title</h3>
+                    <p>@chapter.Text</p>
+                    <a class="ns-link" href="@links[chapter.Key]">@Say("Explore the collection", "اكتشف المجموعة") <span aria-hidden="true">@(rtl ? "←" : "→")</span></a>
+                </div>
+            </section>
+        }
+    </section>
+
+    <section class="ns-design" aria-labelledby="design-title" data-reveal>
+        <div class="ns-frame ns-split">
+            <div class="ns-product">
+                <img src="~/Themes/NASHMI/Content/images/match-kits/NSH-SPW-001.webp" alt="@Say("Black NASHMI hoodie with a Jordanian flag on the shoulder and gold Arabic lettering", "هودي نشمي أسود يحمل العلم الأردني على الكتف وكتابة عربية ذهبية")" loading="lazy" />
+            </div>
+            <div class="ns-copy">
+                <p class="ns-kicker">@Say("Behind the design", "وراء التصميم")</p>
+                <h2 id="design-title">@Say("From the stands to the street.", "من المدرّج إلى الشارع.")</h2>
+                <p>@Say("Look closely at the hoodie. The flag sits on the shoulder, نشمي runs across the chest, and a crowd rises in gold along the hem. You can take the whole stand with you on the walk home.", "تأمّل تفاصيل الهودي. العلم على الكتف، وكلمة «نشمي» على الصدر، وجمهور بالذهبي على الحافة السفلية. كأنك تحمل المدرّج معك في طريق العودة إلى البيت.")</p>
+                <a class="ns-link" href="@Url.RouteUrl(NashmiCatalogRoutes.AllProducts)">@Say("Explore the fanwear", "تصفّح أزياء المشجّعين") <span aria-hidden="true">@(rtl ? "←" : "→")</span></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="ns-frame ns-showcase" aria-labelledby="player-title" data-reveal>
+        <div class="ns-copy">
+            <p class="ns-kicker">@Say("Meet NASHMI AI", "تعرّف على رفيق نشمي")</p>
+            <h2 id="player-title">@Say("A teammate in your corner.", "زميلك في الملعب والمتجر.")</h2>
+            <p>@Say("Our little playmaker speaks Arabic and English. Pick a trick, then ask about a size, a price or a look for match day.", "صانع ألعابنا الصغير يحكي عربي وإنجليزي. اختر مهارة، ثم اسأله عن المقاس أو السعر أو إطلالة يوم المباراة.")</p>
+            <button type="button" class="ns-action" data-chat aria-controls="nashmi-assistant-panel" hidden>@Say("Ask NASHMI AI", "اسأل رفيق نشمي") <span aria-hidden="true">@(rtl ? "←" : "→")</span></button>
+        </div>
+        <div class="ns-pitch">
+            <div class="ns-player" aria-hidden="true">
+                <img src="~/Plugins/Widgets.NashmiAI/Content/player.webp" alt="" loading="lazy" width="168" height="240" />
+                <canvas width="300" height="360" hidden></canvas>
+            </div>
+            <div class="ns-skills" role="group" aria-label="@Say("Play a football skill", "شاهد مهارة كروية")" hidden>
+                <button type="button" data-move="juggle">@Say("Keep-ups", "تنطيط")</button>
+                <button type="button" data-move="knees">@Say("Knee taps", "لمسات الركبة")</button>
+                <button type="button" data-move="dribble">@Say("Dribble", "مراوغة")</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="ns-values" aria-labelledby="values-title" data-reveal>
+        <div class="ns-frame">
+            <h2 id="values-title" class="ns-kicker">@Say("What we stand for", "قيمنا")</h2>
+            <div>
+                <section><h3>@Say("Passion", "الشغف")</h3><p>@Say("It’s the voice you lose on match night and the story you tell the next morning.", "هو الصوت الذي تفقده من الهتاف ليلاً، والحكاية التي ترويها في الصباح.")</p></section>
+                <section><h3>@Say("Identity", "الهويّة")</h3><p>@Say("We put our language, our colours and our seven-pointed star where people can see them.", "نحمل لغتنا وألواننا ونجمتنا السباعية على كل قطعة نرتديها بفخر.")</p></section>
+                <section><h3>@Say("Innovation", "الابتكار")</h3><p>@Say("We build for the way fans shop, down to a digital teammate who understands a question in Arabic.", "نبتكر للمشجّع، حتى في تفاصيل التسوّق، مع رفيق رقمي يفهم سؤالك بالعربية.")</p></section>
+            </div>
+        </div>
+    </section>
+
+    <footer class="ns-close" data-reveal>
+        <img class="ns-scene" src="~/Themes/NASHMI/Content/images/journey/identity.webp" alt="" loading="lazy" />
+        <div class="ns-frame">
+            <h2>@Say("Take Jordan with you.", "خذ الأردن معك.")</h2>
+            <p>@Say("Choose the chapter you want to wear.", "اختر الفصل الذي تريد أن ترتديه.")</p>
+            <nav aria-label="@Say("NASHMI collections", "مجموعات نشمي")">
+                @foreach (var chapter in chapters)
+                {
+                    <a href="@links[chapter.Key]">@chapter.Year <span aria-hidden="true">@(rtl ? "↖" : "↗")</span></a>
+                }
+            </nav>
+        </div>
+    </footer>
+    <div class="ns-frame ns-note">
+        <p>@Say("NASHMI is an independent fanwear brand with no official national team affiliation or licence.", "نشمي علامة مستقلة لأزياء المشجّعين، ولا تتبع للمنتخب الوطني أو تحمل ترخيصاً رسمياً منه.")</p>
+        @if (!string.IsNullOrWhiteSpace(Model.Body))
+        {
+            <details><summary>@Model.Title</summary>@Html.Raw(Model.Body)</details>
+        }
+    </div>
+</article>
+<script asp-location="Footer" src="~/Themes/NASHMI/Content/js/about-story.js" asp-append-version="true"></script>

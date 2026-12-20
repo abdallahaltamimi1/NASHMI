@@ -1,0 +1,41 @@
+@using Nop.Core.Domain.Catalog
+@using Nop.Services.Themes
+
+@inject CatalogSettings catalogSettings
+@inject IThemeContext themeContext
+
+@{
+    Layout ="";
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+    var supportRtl = await Html.ShouldUseRtlThemeAsync();
+
+    // Append is reverse-ordered by NopHtml. The storefront presentation follows native and campaign CSS.
+    NopHtml.AppendCssFileParts("~/Themes/NASHMI/Content/css/masthead.css");
+    if (!string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Home", StringComparison.OrdinalIgnoreCase))
+    {
+        NopHtml.AppendCssFileParts("~/Themes/NASHMI/Content/css/shop.css");
+    }
+    NopHtml.AppendCssFileParts("~/Themes/NASHMI/Content/css/touchup.css");
+    NopHtml.AppendCssFileParts("~/Themes/NASHMI/Content/css/home-cards.css");
+    NopHtml.AppendCssFileParts("~/Themes/NASHMI/Content/css/browsing.css");
+    NopHtml.AppendCssFileParts("~/Themes/NASHMI/Content/css/edition.css");
+    NopHtml.AppendCssFileParts("~/Themes/NASHMI/Content/css/campaign.css");
+    NopHtml.AppendCssFileParts("~/Themes/NASHMI/Content/css/storefront.css");
+    NopHtml.AppendCssFileParts("~/Themes/NASHMI/Content/css/tokens.css");
+    NopHtml.AppendCssFileParts("~/Themes/NASHMI/Content/css/supplied-artwork.css");
+    NopHtml.AppendCssFileParts("~/Themes/NASHMI/Content/css/jersey-masks.css");
+    NopHtml.AppendCssFileParts("~/Themes/NASHMI/Content/css/refinement.css");
+    NopHtml.AppendCssFileParts("~/Themes/NASHMI/Content/css/approved.css");
+    NopHtml.AppendCssFileParts("~/Themes/NASHMI/Content/css/nashmi.css");
+    //add main CSS file
+    NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/base{(supportRtl ? ".rtl" : "")}.css");
+    
+    //add swiper css file
+    if (catalogSettings.DisplayAllPicturesOnCatalogPages)
+    {
+        NopHtml.AppendCssFileParts("~/lib_npm/swiper/swiper-bundle.min.css");
+    }
+
+    //add jQuery UI css file
+    NopHtml.AppendCssFileParts("~/lib_npm/jquery-ui-dist/jquery-ui.min.css");
+}

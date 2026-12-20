@@ -1,0 +1,231 @@
+/* Keep nopCommerce's account routes in the footer and sign-up on the login page. */
+.campaign-header .approved-header .header-links li:has(> :is(.ico-account,.ico-register)) { display: none; }
+.campaign-header .approved-header .header-links li:has(> :is(.ico-login,.ico-logout)) {
+  grid-area: 1 / 1 / 3;
+  align-self: center;
+}
+.campaign-header .approved-header .header-links a:is(.ico-login,.ico-logout) {
+  display: flex;
+  min-height: 44px;
+  text-decoration: none;
+  text-transform: none;
+  font-size: clamp(.75rem, 1vw, .875rem);
+  font-weight: 700;
+}
+.campaign-header .approved-header .header-links .ico-logout::before {
+  content: "";
+  width: 1.7em;
+  height: 1.7em;
+  background: currentColor;
+  mask: url('../images/icons/account.svg') center / contain no-repeat;
+}
+.campaign-header .approved-header .header-links a:is(.ico-login,.ico-logout):hover { color: var(--nashmi-green); }
+.campaign-header .search-box input.search-box-text { font-size: 1rem; padding-block: 0; }
+.campaign-header .search-box form::before { pointer-events: none; }
+.campaign-header .search-box form:focus-within { outline: 2px solid var(--nashmi-green); outline-offset: 2px; }
+.campaign-header .search-box form input.search-box-text:focus { outline: none; }
+@media (max-width:1150px) {
+  .campaign-header .utility-inner { display: flex; justify-content: center; }
+}
+.nashmi-storefront :is(.item-box .actual-price,.overview .product-price,.compare-products-table .product-price) { color: var(--nashmi-green); }
+.footer .newsletter-subscribe-button:hover { background: var(--nashmi-green-hover); }
+.nashmi-storefront :is(.delete-address-button,.remove-address-button,.cancel-order-button,.cancel-button) {
+  background-color: var(--nashmi-red);
+  border-color: var(--nashmi-red);
+  color: white;
+}
+
+/* Native form wrappers used zero-sized text for inline spacing. Give controls
+   their own type size, including fields inserted later by checkout. */
+.nashmi-storefront .inputs {
+  min-inline-size: 0;
+  font: 400 1rem/1.45 var(--nashmi-font);
+  text-align: start;
+}
+.nashmi-storefront :is(.inputs,.form-fields,.cart-collaterals,.edit-address,.enter-password-form)
+  :is(input:where([type=text],[type=password],[type=email],[type=search],[type=number],[type=tel],[type=url],[type=date],:not([type])),select,textarea) {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 2.875rem;
+  padding: .6rem .8rem;
+  border: 1px solid #85978d;
+  border-radius: var(--radius-control);
+  background-color: white;
+  color: var(--nashmi-ink);
+  caret-color: var(--nashmi-ink);
+  font: 400 1rem/1.4 var(--nashmi-font);
+  text-align: start;
+}
+.nashmi-storefront .inputs select:not([multiple]) {
+  appearance: auto;
+  background-image: none;
+  block-size: 2.875rem;
+}
+.nashmi-storefront select option { color: var(--nashmi-ink); background: white; }
+.nashmi-storefront .inputs textarea { min-height: 8rem; resize: vertical; }
+.nashmi-storefront .inputs :is(input,textarea)::placeholder { opacity: 1; color: #596760; }
+.nashmi-storefront .inputs :is(input,select,textarea):disabled { background-color: #eff2ef; opacity: .85; }
+.nashmi-storefront .inputs :is(input,select,textarea):focus {
+  outline: 2px solid var(--nashmi-green);
+  outline-offset: -2px;
+  border-color: var(--nashmi-green);
+}
+.nashmi-storefront input:is(:autofill, :-webkit-autofill) {
+  box-shadow: inset 0 0 0 1000px white;
+  -webkit-text-fill-color: var(--nashmi-ink);
+  caret-color: var(--nashmi-ink);
+}
+.nashmi-storefront .inputs .input-validation-error:focus { outline-color: var(--nashmi-red); }
+.nashmi-storefront :is(.field-validation-error,.message-error,.validation-summary-errors li) {
+  unicode-bidi: plaintext;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+  color: var(--nashmi-red-hover);
+  font-size: .925rem;
+  line-height: 1.5;
+}
+.nashmi-storefront .inputs .field-validation-valid:empty { display: none; }
+.nashmi-storefront .inputs > .required { pointer-events: none; color: var(--nashmi-green); }
+.nashmi-storefront .inputs:not(.reversed,.date-of-birth,.custom-attributes):has(> label):has(> :is(input[type=text],input[type=password],input[type=email],input[type=tel],select,textarea,.form-input-wrapper,.login-password,.gender)) {
+  grid-template-columns: fit-content(90%) minmax(0,1fr);
+  gap: .4rem;
+  margin-block-end: 1.1rem;
+}
+.nashmi-storefront .inputs:not(.reversed,.date-of-birth,.custom-attributes):has(> label) > :is(input:not([type=hidden],[type=checkbox],[type=radio]),select,textarea,.form-input-wrapper,.login-password,.gender,.field-validation-error,.please-wait) {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+}
+.nashmi-storefront .inputs:not(.reversed,.date-of-birth,.custom-attributes) > label {
+  width: auto;
+  margin: 0;
+  font-size: .94rem;
+  text-align: start;
+}
+.nashmi-storefront .inputs:not(.date-of-birth,.custom-attributes,.reversed):has(> label) > .required {
+  grid-area: 1 / 2;
+  position: static;
+  justify-self: start;
+  margin: 0;
+}
+.nashmi-storefront .inputs .gender { display: flex; flex-wrap: wrap; gap: 1rem; }
+.nashmi-storefront .inputs .gender > span { display: inline-flex; align-items: center; margin: 0; }
+.nashmi-storefront .inputs .gender label { margin: 0; width: auto; }
+.nashmi-storefront .login-page .returning-wrapper .inputs input:is([type=email],[type=password],[type=text]) { font-size: 1rem; }
+.nashmi-storefront .inputs .login-password input.password { padding-inline-end: 3rem; }
+.nashmi-storefront .inputs.reversed label {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: calc(100% - 2.5rem);
+  line-height: 1.45;
+  margin: 0;
+  text-align: start;
+}
+.nashmi-storefront .search-page > .page-title { margin-bottom: 1rem; }
+.nashmi-storefront .search-input .inputs.reversed { align-items: center; margin-bottom: .75rem; }
+.nashmi-storefront .search-input .inputs.reversed > * { margin: 0; height: auto; }
+.nashmi-storefront .search-input .inputs.reversed input[type=checkbox] { height: 1.1rem; }
+.nashmi-storefront .search-input .form-fields { padding: 0; border: 0; background: transparent; }
+.nashmi-storefront .inputs :is(input,select,textarea) { scroll-margin-block: 5rem; }
+/* Keep the launcher near the outer gutter on narrow form pages. */
+@media (max-width: 1150px) {
+  .nashmi-storefront:has(main .inputs, main .checkout-page) ~ .nashmi-assistant:has([data-launch][aria-expanded=false]) {
+    --player-height: 4rem;
+    right: 2px;
+    bottom: .75rem;
+  }
+}
+.nashmi-storefront .inputs input:is([type=email],[type=tel],[autocomplete=email],[name$=PhoneNumber],[name$=FaxNumber]) { direction: ltr; text-align: left; }
+
+/* About Us keeps the native, localized topic and links to the actual collections. */
+.nashmi-about .topic-page .page-title {
+  padding: clamp(1.5rem,4vw,4rem);
+  min-height: clamp(13rem,22vw,22rem);
+  align-items: end;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  background: linear-gradient(0deg,#041911ef,transparent 80%),url('../images/journey/history.webp') center 44% / cover;
+}
+.nashmi-about .topic-page .page-title h1 {
+  font-size: clamp(2.5rem,6vw,6rem);
+  line-height: 1.12;
+}
+html[dir=ltr] .nashmi-about :is(h1,h2,h3,.journey-year) {
+  font-family: var(--nashmi-display);
+  font-variation-settings: "wdth" 82, "wght" 700;
+  font-style: italic;
+  text-transform: uppercase;
+}
+.nashmi-about .topic-page .page-body {
+  display: grid;
+  grid-template-columns: minmax(0,1.24fr) minmax(0,1fr);
+  column-gap: clamp(1.5rem,4vw,4rem);
+  align-items: center;
+  padding: clamp(1.25rem,4vw,4rem);
+  max-width: none;
+  background: white;
+  border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+  text-align: start;
+  color: var(--nashmi-ink);
+  font-size: clamp(1rem,1.2vw,1.18rem);
+  line-height: 1.65;
+}
+.nashmi-about .page-body > * { grid-column: 1; }
+.nashmi-about .topic-page .page-body p { text-align: start; text-wrap: pretty; }
+.nashmi-about .page-body .nashmi-story-art {
+  grid-area: 1 / 2 / span 5;
+  align-self: stretch;
+  margin: 0;
+  min-height: 17rem;
+  background: url('../images/journey/identity.webp') 76% center / cover;
+  clip-path: polygon(10% 0,100% 0,100% 100%,0 100%);
+  border-radius: 0;
+}
+.nashmi-about .nashmi-story-art .supplied-art { background: none; opacity: 0; }
+.nashmi-about .topic-page .page-body h2,.nashmi-about .about-collections h2 {
+  margin: 0 0 .5em;
+  color: var(--nashmi-green);
+  font-size: clamp(1.65rem,3.1vw,3.2rem);
+  line-height: 1.16;
+}
+.nashmi-about .page-body h3 { margin: .4rem 0; font-size: 1.4rem; }
+.nashmi-about .page-body p:last-child { font-size: .875rem; color: var(--nashmi-muted); margin: 0; }
+.about-collections { margin-block-start: 2rem; text-align: start; }
+.about-collections .journey-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.about-collections .journey-card {
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  background: var(--nashmi-dark-green);
+  isolation: isolate;
+  min-height: 15rem;
+  align-items: end;
+  border-radius: var(--radius-card);
+}
+.about-collections .journey-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(0deg,#051b13 0%,#041711ce 38%,transparent 100%);
+}
+.about-collections .journey-copy { position: relative; z-index: 2; padding: 4rem 1rem 1rem; text-align: start; }
+.about-collections .journey-copy :is(.journey-year,h3,p) { color: white; margin: 0; }
+.about-collections .journey-copy .journey-year { font-size: 2.2rem; font-weight: 800; }
+.about-collections .journey-copy h3 { font-size: 1.25rem; }
+.about-collections .journey-copy p { font-size: .95rem; line-height: 1.45; }
+.about-collections .journey-card .journey-arrow { position: absolute; z-index: 2; top: .75rem; bottom: auto; inset-inline-end: .75rem; color: white; background: var(--nashmi-green); }
+@media (max-width: 1000px) {
+  .about-collections .journey-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .nashmi-about .topic-page .page-body { display: block; }
+  .nashmi-about .page-body .nashmi-story-art { display: none; }
+}
+@media (max-width: 530px) {
+  .about-collections .journey-grid { grid-template-columns: 1fr; }
+}

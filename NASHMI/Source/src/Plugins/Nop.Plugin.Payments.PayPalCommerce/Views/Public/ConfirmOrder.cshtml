@@ -1,0 +1,123 @@
+﻿@model OrderConfirmModel
+@inject INopUrlHelper NopUrl
+
+@{
+    Layout = "~/Views/Shared/_ColumnsOne.cshtml";
+    NopHtml.AddTitleParts(T("PageTitle.Checkout").Text);
+    var rtl = await Html.ShouldUseRtlThemeAsync();
+    var action = Model.BeforeApproval ? "ReviewOrder" : "ConfirmOrderPost";
+}
+
+<link rel="stylesheet" href="~/Plugins/Payments.PayPalCommerce/Content/styles.css" />
+<div class="page checkout-page order-confirm-page">
+    <div class="page-title">
+        <h1>@(Model.BeforeApproval ? (rtl ? "راجع طلبك" : "Review your order") : T("Checkout.ConfirmYourOrder").Text)</h1>
+    </div>
+    <div class="page-body checkout-data">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CheckoutConfirmTop, additionalData = Model })
+        <div class="section order-summary">
+            @await Component.InvokeAsync(typeof(OrderSummaryViewComponent), new { prepareAndDisplayOrderReviewData = true })
+        </div>
+        <div class="section confirm-order">
+            <form asp-controller="PayPalCommercePublic" asp-action="@action" method="post" id="confirm-order-form">
+                @if (Model.BeforeApproval)
+                {
+                    <input type="hidden" name="reviewSignature" value="@Model.ReviewSignature" />
+                }
+                <input asp-for="OrderId" type="hidden" />
+                <input asp-for="OrderGuid" type="hidden" />
+                <input asp-for="LiabilityShift" type="hidden" />
+                @if (!string.IsNullOrEmpty(Model.MinOrderTotalWarning))
+                {
+                    <span class="min-order-warning">@Model.MinOrderTotalWarning</span>
+                }
+                else
+                {
+                    if (Model.TermsOfServiceOnOrderConfirmPage)
+                    {
+                        <div id="terms-of-service-warning-box" title="@T("Checkout.TermsOfService")" style="display: none;">
+                            <p>@T("Checkout.TermsOfService.PleaseAccept")</p>
+                        </div>
+                        <div class="terms-of-service">
+                            <input id="termsofservice" type="checkbox" name="termsofservice" />
+                            <label for="termsofservice">@T("Checkout.TermsOfService.IAccept")</label>
+                            @if (Model.TermsOfServicePopup)
+                            {
+                                <a class="read" id="read-terms">@T("Checkout.TermsOfService.Read")</a>
+                                <script asp-location="Footer">
+                                    $(function () {
+                                        $('#read-terms').on('click', function (e) {
+                                            e.preventDefault();
+                                            displayPopupContentFromUrl('@Url.RouteUrl(NopRouteNames.Ajax.TOPIC_POPUP, new { SystemName = "conditionsofuse" })', '@T("Checkout.TermsOfService")');
+                                        });
+                                    });
+                                </script>
+                            }
+                            else
+                            {
+                                <a class="read" id="read-terms" href="@await NopUrl.RouteTopicUrlAsync("conditionsofuse")">@T("Checkout.TermsOfService.Read")</a>
+                            }
+                        </div>
+                    }
+                    <div class="buttons">
+                        <button type="submit" name="nextstep" class="button-1 confirm-order-next-step-button">
+                            @(Model.BeforeApproval ? (rtl ? "المتابعة إلى PayPal" : "Continue to PayPal") : T("Checkout.ConfirmButton").Text)
+                        </button>
+                        <p id="nashmi-paypal-confirm-status" class="nashmi-paypal-status" role="status" aria-live="polite"
+                           data-processing="@(Model.BeforeApproval
+                               ? (rtl ? "جارٍ تجهيز خطوة الدفع…" : "Preparing payment…")
+                               : (rtl ? "جارٍ معالجة دفعة PayPal. يرجى الانتظار…" : "Processing your PayPal payment. Please wait…"))"></p>
+                    </div>
+                    <script asp-location="Footer">
+                        $(function () {
+                            var form = $('#confirm-order-form');
+                            var button = form.find('button[name="nextstep"]');
+                            var status = $('#nashmi-paypal-confirm-status');
+                            var submitting = false;
+                            form.on('submit', function (event) {
+                                if (submitting) {
+                                    event.preventDefault();
+                                    return;
+                                }
+
+                                if ($('#termsofservice').length && !$('#termsofservice').is(':checked')) {
+                                    event.preventDefault();
+                                    $('#terms-of-service-warning-box').dialog();
+                                    return;
+                                }
+
+                                submitting = true;
+                                form.attr('aria-busy', 'true');
+                                status.text(status[0].dataset.processing);
+                                setTimeout(() => button.prop('disabled', true), 0);
+                            });
+
+                            window.addEventListener('pageshow', () => {
+                                submitting = false;
+                                form.removeAttr('aria-busy');
+                                button.prop('disabled', false);
+                                status.empty();
+                            });
+                        });
+                    </script>
+                    if (Model.DisplayCaptcha)
+                    {
+                        <nop-captcha action-name="@action" />
+                    }
+                }
+                @if (Model.Warnings.Any())
+                {
+                    <div class="message-error">
+                        <ul>
+                            @foreach (var warning in Model.Warnings)
+                            {
+                                <li>@warning</li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </form>
+        </div>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CheckoutConfirmBottom, additionalData = Model })
+    </div>
+</div>

@@ -1,0 +1,12 @@
+@model IList<ProductOverviewModel>
+@if (Model.Count > 0)
+{
+    @await Html.PartialAsync("_ProductCarousel", ("featured", T("Homepage.Products").Text, Model.ToList(), ""))
+}
+else
+{
+    <section class="product-grid home-page-product-grid approved-featured" aria-labelledby="featured-title">
+        <h2 id="featured-title" class="approved-section-title">@T("Homepage.Products")</h2>
+        <div class="catalog-empty"><a href="@Url.RouteUrl(NopRouteNames.General.SEARCH)">@T("Nashmi.BrowseStore")</a></div>
+    </section>
+}
